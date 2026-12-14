@@ -11,7 +11,7 @@
     "code": "WELCOME10",
     "channel": "Online",
     "proof": "İlk Alışverişine Özel %10 İndirim | Kod: WELCOME10",
-    "checked": "2026-12-14T16:52:12+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-bobbibrown-welcome",
@@ -25,7 +25,7 @@
     "code": "welcome15",
     "channel": "Online",
     "proof": "İlk alışverişinize özel %15 indirim | Kod: welcome15",
-    "checked": "2026-12-14T16:52:12+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-superstep-app",
@@ -39,7 +39,7 @@
     "code": "APP15",
     "channel": "Uygulama",
     "proof": "APP'e Özel Seçili Ürünlerde %15 İndirim! Kupon Kodu: APP15|yalnızca SuperStep mobil uygulamada|seçili indirimsiz ürünlerde geçerli APP15|sadece 1 kez|16.01.2026 - 31.12.2026",
-    "checked": "2026-12-14T16:52:12+03:00",
+    "checked": "2026-12-14T17:07:06+03:00",
     "start": "2026-01-16",
     "end": "2026-12-31"
   },
@@ -242,7 +242,7 @@
     "code": "hosgeldiniz15",
     "channel": "Online",
     "proof": "E-bültene kayıt olarak ilk alışverişe özel %15|Başka kampanyalarla birleştirilemez|Kod: hosgeldiniz15",
-    "checked": "2026-12-14T16:55:48+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-sportive-app",
@@ -256,7 +256,7 @@
     "code": "APP15",
     "channel": "Uygulama",
     "proof": "üye girişi yap ve APP15 kodunu kullanarak seçili ürünlerde sepette %15",
-    "checked": "2026-12-14T16:55:48+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-bershka-bulten",
@@ -336,7 +336,7 @@
     "start": "2026-12-01",
     "end": "2026-12-31",
     "proof": "4.500 TL ve üzeri alışverişlerde 450 TL DeFacto Bonus|1-31 Aralık 2026|31 Ocak 2027|BonusFlaş’tan",
-    "checked": "2026-12-14T16:55:48+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-defacto-gift",
@@ -351,7 +351,7 @@
     "start": "2026-12-01",
     "end": "2026-12-31",
     "proof": "1-31 Aralık|DFCT2026 promosyon kodunu|750 TL ve üzeri alışverişlerde geçerli 750 TL|Gift Club üyeliği|15 Ocak 2027",
-    "checked": "2026-12-14T16:55:48+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-koton-zubizu",
@@ -366,7 +366,7 @@
     "start": "2026-12-01",
     "end": "2026-12-31",
     "proof": "01.12.2026-31.12.2026|7.500 TL ÜZERİ ALIŞVERİŞTE TÜM İNDİRİMLERE EK %15|Koton Club ve Zubizu|en fazla 3 kez",
-    "checked": "2026-12-14T16:55:48+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-twist-season",
@@ -392,7 +392,7 @@
     "label": "%50’ye varan",
     "channel": "Online",
     "proof": "%50'ye Varan İndirim",
-    "checked": "2026-12-14T16:55:48+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-clinique-hydra",
@@ -405,7 +405,7 @@
     "label": "%35’e varan",
     "channel": "Online",
     "proof": "Favori Nemlendiricilerinde %35'E VARAN İNDİRİM|Sepetini büyüttükçe artan hediyeler",
-    "checked": "2026-12-14T16:55:48+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-clinique-set",
@@ -418,7 +418,7 @@
     "label": "Çanta hediye",
     "channel": "Online",
     "proof": "11 ürünü tek sette|Seyahat çantası hediye|SADECE 7500 TL|İndirimlere dahil değildir",
-    "checked": "2026-12-14T16:55:48+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-origins-sets",
@@ -431,7 +431,7 @@
     "label": "%60’a varan",
     "channel": "Online",
     "proof": "Setlerde %60’a varan fiyat avantajı",
-    "checked": "2026-12-14T16:55:48+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-origins-dec",
@@ -446,7 +446,7 @@
     "start": "2026-12-01",
     "end": "2026-12-31",
     "proof": "ARALIK AYINA ÖZEL TÜM ÜRÜNLERDE SEPETTE %30'A VARAN İNDİRİM|İndirime ek sepet tutarına göre artan hediye fırsatları",
-    "checked": "2026-12-14T16:55:48+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-jooffer-welcome",
@@ -459,7 +459,7 @@
     "label": "%10",
     "channel": "Online",
     "proof": "Hoşgeldin kampanyası sadece kayıt olan aboneler|İlk siparişinizde %10|Diğer kampanyalarla birleştirilemez",
-    "checked": "2026-12-14T16:55:49+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-jo-cracker",
@@ -472,7 +472,7 @@
     "label": "Hediye",
     "channel": "Online",
     "proof": "7.500 TL ve üzeri alışverişlerinizde 3 Ürünlü Cracker Set",
-    "checked": "2026-12-14T16:55:49+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-gaptr-alt",
@@ -487,7 +487,7 @@
     "start": "2026-12-11",
     "end": "2026-12-15",
     "proof": "Tüm Alt Giyim Ürünlerinde %20 Az Öde|11 Aralık 00.01 - 15 Aralık 23.59|online'da ve mağazalarda geçerlidir",
-    "checked": "2026-12-14T16:55:49+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-newbalance-winter",
@@ -500,7 +500,7 @@
     "label": "%40’a varan",
     "channel": "Online",
     "proof": "Seçili Ürünlerde %40'a Varan İndirim",
-    "checked": "2026-12-14T16:55:49+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-gizia-pair",
@@ -513,7 +513,7 @@
     "label": "%30’a varan",
     "channel": "Online",
     "proof": "Sepette 2 Ürüne %20|3+ Ürüne %30 İndirim",
-    "checked": "2026-12-14T16:55:49+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-vakko-season",
@@ -526,7 +526,7 @@
     "label": "%40’a varan",
     "channel": "Online",
     "proof": "%40'A VARAN İNDİRİM|KADIN|ERKEK|YILBAŞI KATALOĞU",
-    "checked": "2026-12-14T16:55:49+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-occasiont-app",
@@ -540,7 +540,7 @@
     "code": "APP500",
     "channel": "Uygulama",
     "proof": "5.000 TL ve üzeri alışverişinizde APP500 kodu ile sepette 500 TL|tüm ürünlerde ve yalnızca Occasion mobil uygulamada|mobil uygulama üzerinden yapacağınız ilk alışverişte|Kod tek kullanımlıktır",
-    "checked": "2026-12-14T16:57:55+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-occasiont-new",
@@ -554,7 +554,7 @@
     "code": "YENİÜYE10",
     "channel": "Uygulama",
     "proof": "İlk alışverişine özel %10 indirim fırsatı! KOD: YENİÜYE10|YENİÜYE10 indirim kodu sadece ilk alışverişe özel ve tek kullanımlıktır|Occasion mobil uygulamasında geçerlidir",
-    "checked": "2026-12-14T16:57:55+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-adilt-welcome",
@@ -568,7 +568,7 @@
     "code": "ADL10",
     "channel": "Online",
     "proof": "FW26/27 Ürünlerinde İlk Üyeliğinize Özel %10 İndirim|Kod: ADL10",
-    "checked": "2026-12-14T16:57:55+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-lacoste-welcome",
@@ -582,7 +582,7 @@
     "code": "APP10",
     "channel": "Uygulama",
     "proof": "App'e Özel İlk Alışverişte %10 İndirim: APP10|ilk sezon alışverişinizde %10",
-    "checked": "2026-12-14T16:57:55+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-converse-welcome",
@@ -596,7 +596,7 @@
     "code": "CON10",
     "channel": "Online",
     "proof": "Üye ol, ilk alışverişinde CON10 kodu ile %10 indirim kazan",
-    "checked": "2026-12-14T16:57:55+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-kigili-triko",
@@ -610,7 +610,7 @@
     "code": "TRK10",
     "channel": "Online",
     "proof": "Triko Kazak|TRK10 Kodu ile Ekstra %10 İndirim",
-    "checked": "2026-12-14T16:57:55+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-marjin-app",
@@ -624,7 +624,7 @@
     "code": "APP",
     "channel": "Uygulama",
     "proof": "Marjin Uygulamasını indirip üye girişi yapanlara özel APP kupon kodu ile 150TL ek indirim",
-    "checked": "2026-12-14T16:57:55+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-converse-student",
@@ -637,7 +637,7 @@
     "label": "%15",
     "channel": "Online",
     "proof": "Tüm ürünlerde geçerli %15 Öğrenci İndirimi",
-    "checked": "2026-12-14T16:57:55+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-converse-winter",
@@ -650,7 +650,7 @@
     "label": "%40’a varan",
     "channel": "Online",
     "proof": "Kış İndirimi|%40'a Varan İndirim Kadın|%40'a Varan İndirim Erkek|%40'a Varan İndirim Çocuk",
-    "checked": "2026-12-14T16:57:55+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-vanst-student",
@@ -706,7 +706,7 @@
     "start": "2026-12-14",
     "end": "2026-12-20",
     "proof": "Yıl Sonu İndirimleri|Sepette %50'ye Varan İndirim|14 - 20 Aralık 2026|diğer kampanyalara dahil olamaz",
-    "checked": "2026-12-14T16:57:55+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-adilt-winter",
@@ -719,7 +719,7 @@
     "label": "2.500 TL",
     "channel": "Online",
     "proof": "Tüm Ürünlerde Geçerli Her 10.000 TL'ye 2500 TL İndirim",
-    "checked": "2026-12-14T16:57:55+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-batht-pair",
@@ -734,7 +734,7 @@
     "start": "2026-12-10",
     "end": "2026-12-17",
     "proof": "VÜCUT BAKIM ÜRÜNLERİNDE 1 ALANA 1 BEDAVA KAMPANYASI|en düşük fiyatlı olan ürün|10-17 Aralık 2026",
-    "checked": "2026-12-14T16:57:55+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-victoria-mini",
@@ -747,7 +747,7 @@
     "label": "3 al 2 öde",
     "channel": "Online",
     "proof": "Seyahat Boyu & Dudak Ürünlerinde 3 Al 2 Öde",
-    "checked": "2026-12-14T16:57:55+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-victoria-spray",
@@ -760,7 +760,7 @@
     "label": "İkinciye %50",
     "channel": "Online",
     "proof": "Fragrance Sprey & Losyonlarda 1 Alana 2.'si %50 İndirimli",
-    "checked": "2026-12-14T16:57:56+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-victoria-sport",
@@ -773,7 +773,7 @@
     "label": "İkinciye %50",
     "channel": "Online",
     "proof": "VSX Spor Koleksiyonunda 1 alana 2.'si %50 İndirimli",
-    "checked": "2026-12-14T16:57:56+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-calzedonia-three",
@@ -786,7 +786,7 @@
     "label": "Üçüncüye %50",
     "channel": "Online",
     "proof": "Tayt ve külotlu çorap koleksiyonunda 3. ürüne özel %50 indirim",
-    "checked": "2026-12-14T16:57:56+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-calzedonia-socks",
@@ -799,7 +799,7 @@
     "label": "5 al 4 öde",
     "channel": "Online",
     "proof": "Çorap Mevsimi: 5 Al 4 Öde",
-    "checked": "2026-12-14T16:57:56+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-les-pair",
@@ -812,7 +812,7 @@
     "label": "Ek %20",
     "channel": "Online",
     "proof": "2 VE ÜZERİNE SEPETTE EK %20 İndirim",
-    "checked": "2026-12-14T16:57:56+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-tommy-signup",
@@ -838,7 +838,7 @@
     "label": "%10",
     "channel": "Online",
     "proof": "Yeni Üyeye Özel İlk Alışverişte %10 İNDİRİM",
-    "checked": "2026-12-14T16:57:56+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-eastpak-signup",
@@ -877,7 +877,7 @@
     "label": "%10 puan",
     "channel": "Online",
     "proof": "BEE CLUB’A ÜYE OL|HER ALIŞVERİŞİNDE %10 HONEY PARA PUAN|sezon ürünlerinde geçerlidir|Diğer indirimlerle birleştirilemez",
-    "checked": "2026-12-14T16:57:56+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-village-double",
@@ -890,7 +890,7 @@
     "label": "%30",
     "channel": "Online",
     "proof": "2 ve Üzeri Giyim Ürününe %30 İndirim",
-    "checked": "2026-12-14T16:57:56+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-faiksonmez-winter",
@@ -929,7 +929,7 @@
     "label": "%15",
     "channel": "Uygulama",
     "proof": "App’e özel ilk alışverişe %15 indirim",
-    "checked": "2026-12-14T16:57:56+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-karcher-pair",
@@ -942,7 +942,7 @@
     "label": "İkinciye %50",
     "channel": "Online",
     "proof": "İkinci Üründe %50 İndirim|Bu kampanya, sepete eklenen her ikinci ürün|fiyatı en düşük olan ürün|İndirimli ürünler kampanyaya dahildir",
-    "checked": "2026-12-14T16:57:56+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-nine-multi",
@@ -955,7 +955,7 @@
     "label": "%50 + %20",
     "channel": "Online",
     "proof": "NET %50+%20 İNDİRİM|Belirli ürünlerde geçerlidir",
-    "checked": "2026-12-14T16:57:56+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-zenne-outlet",
@@ -968,7 +968,7 @@
     "label": "%60’a varan",
     "channel": "Online",
     "proof": "Outlet: %60'a Varan İndirim|KADIN|ERKEK",
-    "checked": "2026-12-14T16:57:57+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-armine-bag",
@@ -981,7 +981,7 @@
     "label": "Ek %20",
     "channel": "Online",
     "proof": "ÇANTA MODELLERİNDE SEPETTE %20 EK İNDİRİM",
-    "checked": "2026-12-14T16:57:57+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-armine-clothing",
@@ -994,7 +994,7 @@
     "label": "%30",
     "channel": "Online",
     "proof": "GİYİM ÜRÜNLERİNDE NET %30 İNDİRİM",
-    "checked": "2026-12-14T16:57:57+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-taylan-winter",
@@ -1007,7 +1007,7 @@
     "label": "%30’a varan",
     "channel": "Online",
     "proof": "kış indirimi|%30'a varan indirim|DIŞ GİYİM",
-    "checked": "2026-12-14T16:57:57+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-tudors-top",
@@ -1020,7 +1020,7 @@
     "label": "%10",
     "channel": "Online",
     "proof": "Kadın Bluz Ürünlerinde 3 Al %10 Az Öde",
-    "checked": "2026-12-14T16:57:57+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-desa-jacket",
@@ -1033,7 +1033,7 @@
     "label": "%30",
     "channel": "Online",
     "proof": "Deri Ceket %30 İndirim",
-    "checked": "2026-12-14T16:57:57+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-desa-shoes",
@@ -1046,7 +1046,7 @@
     "label": "%50’ye varan",
     "channel": "Online",
     "proof": "Ayakkabı %30, 2 ve Üzeri Ürüne %50 İndirim",
-    "checked": "2026-12-14T16:57:57+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   },
   {
     "id": "ed-beymenc-bonus",
@@ -1191,6 +1191,6 @@
     "start": "2026-12-07",
     "end": "2026-12-31",
     "proof": "GarantiPay özel 8.000 TL ve üzeri alışverişe 1.000 TL bonus|07.12.2026 - 31.12.2026",
-    "checked": "2026-12-14T17:01:45+03:00"
+    "checked": "2026-12-14T17:07:06+03:00"
   }
 ]
