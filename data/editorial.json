@@ -1,5 +1,31 @@
 [
   {
+    "id": "ed-strad-ceketler",
+    "brand": "Stradivarius",
+    "title": "Blazer ve ceketlerde seçili modellere %40",
+    "kind": "offer",
+    "category": "Moda",
+    "url": "https://www.stradivarius.com/tr/v/indirimli-ceketler",
+    "details": "Basic blazer 1.990 TL’den 1.190 TL’ye, peplum blazer 2.490 TL’den 1.490 TL’ye düştü. Her modelde aynı bedenler bulunmayabilir.",
+    "label": "%40",
+    "channel": "Online",
+    "proof": "basic blazer|1.190,00 TL|1.990,00 TL|1.490,00 TL|2.490,00 TL|-40%",
+    "checked": "2026-12-14T17:09:20+03:00"
+  },
+  {
+    "id": "ed-strad-canta",
+    "brand": "Stradivarius",
+    "title": "Çapraz askılı çantalarda %40 indirim",
+    "kind": "offer",
+    "category": "Aksesuar",
+    "url": "https://www.stradivarius.com/tr/v/indirimli-canta",
+    "details": "Asma kilitli mini çanta 1.190 TL’den 710 TL’ye, City ve kemer detaylı modeller 1.590 TL’den 950 TL’ye düştü. Renk ve stok seçime göre değişebilir.",
+    "label": "%40",
+    "channel": "Online",
+    "proof": "950,00 TL|1.590,00 TL|710,00 TL|1.190,00 TL|-40%",
+    "checked": "2026-12-14T17:09:20+03:00"
+  },
+  {
     "id": "ed-mac-welcome",
     "brand": "M·A·C",
     "title": "İlk alışverişte %10 indirim",

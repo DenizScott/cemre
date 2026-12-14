@@ -65,6 +65,7 @@ jobs:
         run: |
           node scripts/thumbs.js
           python scripts/feed.py
+          node scripts/check.mjs
           npm run build
           python scripts/validate.py
       - name: Preserve reviewed changes and price history
@@ -92,3 +93,4 @@ jobs:
       - name: Publish
         id: deployment
         uses: actions/deploy-pages@v4
+

@@ -1,1 +1,24 @@
-{"name":"vitrin","private":true,"type":"module","scripts":{"dev":"vite","build":"tsc --noEmit && vite build && node scripts/routes.js","preview":"vite preview"},"dependencies":{"@fontsource-variable/inter-tight":"^5.3.1","@fontsource-variable/playfair-display":"^5.3.1","@fontsource/archivo-black":"^5.3.1","@types/react":"^19.3.3","@types/react-dom":"^19.3.0","@vitejs/plugin-react":"^6.3.1","lucide-react":"^1.91.0","react":"^19.3.1","react-dom":"^19.3.1","sharp":"^0.35.6","typescript":"^7.0.2","vite":"^8.4.3"}}
+{
+  "name": "vitrin",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/routes.js",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter-tight": "^5.3.1",
+    "@fontsource-variable/playfair-display": "^5.3.1",
+    "@fontsource/archivo-black": "^5.3.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "lucide-react": "^1.91.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3"
+  }
+}
