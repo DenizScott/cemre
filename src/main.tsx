@@ -1,0 +1,255 @@
+import {useEffect,useState,useRef,useMemo,type ReactNode} from 'react'
+import {createRoot} from 'react-dom/client'
+import {Compass,Tag,TicketPercent,Store,Heart,Search,ChevronRight,ArrowRight,ArrowUpRight,ArrowLeft,X,Copy,Check,SlidersHorizontal,Share2,MapPin,ChevronLeft,ShoppingBag,Menu,Gift,Clock,Star,ChevronDown} from 'lucide-react'
+import '@fontsource-variable/inter-tight'
+import '@fontsource-variable/playfair-display'
+import '@fontsource-variable/playfair-display/wght-italic.css'
+import '@fontsource/archivo-black'
+import './style.css'
+import {base,shop,key,primary,pages,pct,money,date,day,active,changed,read,url,categories,sortMix,type Item,type Feed,type Mall} from './lib'
+const icons=[Compass,Tag,TicketPercent,Store,Heart]
+const nav=['','urunler','kodlar','markalar','favoriler']
+const path=location.pathname.replace(/index\.html$/,'')
+const home=path===base
+const page=path.replace(shop,'').split('/')[0]
+const params=new URLSearchParams(location.search)
+const arg=(k:string)=>params.get(k)||''
+const cover=(k:string)=>base+k+'840.webp'
+const fmt=(s:string)=>s.length>5&&s===s.toLocaleUpperCase('tr')?s[0]+s.slice(1).toLocaleLowerCase('tr'):s
+const title=(t:string)=>t.toLocaleUpperCase('tr')
+const all=(a:string[])=>[...new Set(a)].sort((a,b)=>a.localeCompare(b,'tr'))
+function Mast(){return <a className="logo" href={shop} aria-label="Vitrin, keşfet">VİTRİN</a>}
+function Sheet({children,close,label}:{children:ReactNode;close:()=>void;label:string}){
+ const el=useRef<HTMLDialogElement>(null)
+ useEffect(()=>{const node=el.current!;node.showModal();document.body.style.overflow='hidden'
+ return ()=>{node.close();document.body.style.overflow=''}},[])
+ return <dialog ref={el} aria-label={label} onCancel={e=>{e.preventDefault();close()}} onClick={e=>{if(e.target===el.current)close()}}>
+ <div className="sheet"><button className="close round" onClick={close} aria-label="Kapat"><X/></button>{children}</div></dialog>
+}
+function Cover({items}:{items:Item[]}){
+ const [slide,set]=useState(0)
+ const start=useRef<number>(0)
+ const frames=[
+ ['cover','Sezonun','seçkisi','Moda','Koleksiyonu keşfet'],['beauty','Güzellik','günlüğü','Güzellik','Fırsatları keşfet'],['jewels','İnce','detaylar','Aksesuar','Seçkiyi keşfet']]
+ const [pic,line,accent,cat,cta]=frames[slide]
+ const found=items.filter(o=>o.category===cat)
+ const featured=found.filter(o=>o.price&&o.image&&o.thumb).sort((a,b)=>pct(b)-pct(a))
+ const pick=featured.find(o=>primary.includes(o.brand))||featured[0]
+ const link=pick?url('markalar',{marka:pick.brand}):url('kampanyalar',{kategori:cat})
+ const top=Math.max(...found.map(pct),0)
+ const slideTo=(n:number)=>set((n+frames.length)%frames.length)
+ return <div className={'hero '+pic} onTouchStart={e=>start.current=e.touches[0].clientX} onTouchEnd={e=>{const d=e.changedTouches[0].clientX-start.current;if(Math.abs(d)>55)slideTo(slide-(d>0?1:-1))}}>
+ <img key={pic} className="back" src={cover(pic)} srcSet={cover(pic)+' 840w, '+base+pic+'1536.webp 1536w'} sizes="(max-width: 780px) 100vw, 1240px" fetchPriority="high" alt=""/>
+ <a href={link} className="heroText" key={accent}>
+ <span className="eyebrow"><span className="rule"/>{title(pick?pick.brand+' · %'+pct(pick)+' indirim':'Günün fırsatları')}</span>
+ <h1>{line}<br/><i>{accent}</i></h1>
+ <span className="cta">{cta}<ArrowUpRight size={17}/></span></a>
+ <div className="pager">{frames.map((f,i)=><button key={i} onClick={()=>set(i)} aria-label={f[3]+' seçkisi'} aria-pressed={i===slide}><span/></button>)}</div>
+ <div className="arrows"><button onClick={()=>slideTo(slide-1)} aria-label="Önceki"><ChevronLeft/></button><button onClick={()=>slideTo(slide+1)} aria-label="Sonraki"><ChevronRight/></button></div>
+ </div>
+}
+function Section({name,to,children}:{name:string;to?:string;children:ReactNode}){
+ return <section><div className="row heading"><h2>{name}</h2>{to&&<a href={to}>Tümünü gör <ArrowRight size={17}/></a>}</div>{children}</section>
+}
+function Brands(){
+ return <div className="labels">{primary.map(b=><a href={url('markalar',{marka:b})} key={b} className={key(b)}>{key(b)==='stradivarius'?'Stradivarius':b.toUpperCase()}</a>)}</div>
+}
+function Photo({item}:{item:Item}){
+ const [error,fail]=useState(false)
+ return item.image&&!error?<img loading="lazy" referrerPolicy="no-referrer" src={item.thumb?base+'thumbs/'+item.thumb:item.image} onError={()=>fail(true)} alt={item.title}/>:<div className="blank">{item.brand}</div>
+}
+const curated=[...primary,'Mango','H&M','Oysho','Massimo Dutti','İpekyol','Mavi','Koton','DeFacto','Twist','Penti','Victoria’s Secret','Vakko','Tommy Hilfiger','Calvin Klein','Lacoste','GAP','Guess','Pandora','M·A·C','KIKO Milano','Watsons','Gratis','Rossmann','Clinique','NARS','Yves Rocher','Bath & Body Works','Nike','adidas','New Balance','Converse','SuperStep','Skechers','Vans','Aldo','Derimod']
+const curatedKeys=curated.map(key)
+function App(){
+ const searchBar=(mobile:boolean)=><button className={'searchBar '+(mobile?'mobileSearch':'')} onClick={()=>{query('');show('search')}}><Search/>Ürün, marka veya kod ara</button>
+ const [feed,setFeed]=useState<Feed>();const [failed,fail]=useState(false)
+ const [now,tick]=useState(Date.now)
+ const [modal,show]=useState(''),[picked,pick]=useState(arg('id'))
+ const [saved,save]=useState(()=>read('saved'))
+ const [follow,toggle]=useState(()=>read('follow'))
+ const [search,query]=useState(arg('q'))
+ const [limit,extend]=useState(24)
+ const [toast,notify]=useState('')
+ const [tab,setTab]=useState('Tümü')
+ const timer=useRef(0)
+ function message(m:string){notify(m);clearTimeout(timer.current);timer.current=window.setTimeout(()=>notify(''),2300)}
+ useEffect(()=>{
+  async function load(){
+   tick(Date.now())
+   try{const r=await fetch(base+'feed.json',{cache:'no-cache'});if(!r.ok)throw Error();setFeed(await r.json());fail(false)}catch{fail(true)}
+  }
+  load();const t=setInterval(()=>{tick(Date.now());if(!document.hidden&&new Date().getMinutes()%15===0)load()},60000)
+  const visible=()=>{if(!document.hidden)load()}
+  document.addEventListener('visibilitychange',visible)
+  const pop=()=>{pick(new URLSearchParams(location.search).get('id')||'');show('')}
+  window.addEventListener('popstate',pop)
+  return ()=>{clearInterval(t);document.removeEventListener('visibilitychange',visible);window.removeEventListener('popstate',pop)}
+ },[])
+ const items=useMemo(()=>sortMix((feed?.items||[]).filter(o=>active(o,now))),[feed,now])
+ const malls=feed?.malls||[]
+ const brands=useMemo(()=>{const map=new Map<string,string>();for(const b of [...malls.flatMap(m=>m.brands),...Object.keys(feed?.links||{}),...items.map(o=>o.brand),...primary])if(b&&key(b))map.set(key(b),b);return all([...map.values()])},[malls,items,feed])
+ const brand=arg('marka'), mall=malls.find(m=>m.id===arg('avm'))
+ const selected=items.find(i=>i.id===picked)
+ const products=items.filter(o=>o.kind==='product')
+ const codes=items.filter(o=>o.kind==='code')
+ const others=items.filter(o=>o.kind==='offer')
+ const has=(s:string)=>saved.includes(s)
+ function mark(k:string,b=false){
+  const old=b?follow:saved;const add=!old.includes(k); const out=add?[k,...old]:old.filter(x=>x!==k)
+  if(b)toggle(out);else save(out)
+  try{localStorage.setItem('vitrin.'+(b?'follow':'saved'),JSON.stringify(out));message(add?b?'Marka takip ediliyor':'Favorilere eklendi':b?'Takipten çıkarıldı':'Favorilerden çıkarıldı')}catch{message('Yalnızca bu oturumda saklanacak')}
+ }
+ function open(o:Item){show('');pick(o.id);const u=new URL(location.href);u.searchParams.set('id',o.id);history.pushState({detail:true},'',u)}
+ function close(){if(picked){if(history.state?.detail)history.back();else{const u=new URL(location.href);u.searchParams.delete('id');history.replaceState(null,'',u);pick('')}}show('')}
+ async function copy(c:string){
+  try{await navigator.clipboard.writeText(c);message('Kopyalandı')}catch{window.prompt('Kopyala',c)}
+ }
+ function heart(o:Item){return <button className={'round like '+(has(o.id)?'liked':'')} aria-label={has(o.id)?'Favorilerden çıkar':'Favorilere ekle'} aria-pressed={has(o.id)} onClick={()=>mark(o.id)}><Heart fill={has(o.id)?'currentColor':'none'}/></button>}
+ function price(o:Item){return <div className="price"><strong>{money(o.price!)}</strong> <del>{money(o.old!)}</del></div>}
+ function copyBtn(o:Item){return <button className="coupon" onClick={()=>copy(o.code!)} aria-label={'Kodu kopyala '+o.code}>{o.code}<Copy size={16}/></button>}
+ function product(o:Item){return <article className="product" key={o.id}>
+ <button className="card" onClick={()=>open(o)}><div className="photo"><Photo item={o}/><span className="discount">−%{pct(o)}</span></div>
+ <div className="by">{o.brand}</div><div className="pname">{fmt(o.title)}</div>{price(o)}{o.details&&/sepette|kart ile|üyelere/i.test(o.details)&&<small>{o.details}</small>}</button>
+ {heart(o)}</article>}
+ function offer(o:Item){return <article className={'deal '+o.kind} key={o.id}>
+ <button className="dealbody" onClick={()=>open(o)}><div className="by">{o.brand}</div>
+ <h3>{o.title}</h3><span className="muted">{o.channel}{o.end?' · '+date(o.end)+' son gün':''}</span>
+ {o.status==='unverified'&&<small>Henüz doğrulanmadı</small>}</button>
+ {heart(o)}<div className="row">{o.code?copyBtn(o):<span className="label">{o.label||'Fırsat'}</span>}<button className="underline" onClick={()=>open(o)}>Koşullar <ChevronRight size={15}/></button></div></article>}
+ function grid(rows:Item[],rail=false){
+  const p=rows.filter(o=>o.kind==='product'),a=rows.filter(o=>o.kind!=='product')
+  return <>{!!p.length&&<div className={'grid '+(rail?'rail':'')}>{p.map(product)}</div>}{!!a.length&&<div className={'deals '+(rail?'rail':'')}>{a.map(offer)}</div>}</>
+ }
+ function tabs(labels:string[]){return <div className="tabs">{labels.map(k=><button key={k} aria-pressed={tab===k} onClick={()=>{setTab(k);extend(24)}}>{k}</button>)}</div>}
+ function promo(pic:string,text:string,href:string){return <a className="promo" href={href}><img src={cover(pic)} alt="" loading="lazy"/><h2>{text}<ArrowUpRight/></h2></a>}
+ function discover(){
+ const front=products.filter(o=>curatedKeys.includes(key(o.brand))&&o.thumb).sort((a,b)=>curatedKeys.indexOf(key(a.brand))-curatedKeys.indexOf(key(b.brand)))
+ const selection=sortMix([...front,...products.filter(o=>!front.includes(o))]).filter(o=>tab==='Tümü'||o.category===tab)
+ const today=products.filter(o=>changed(o,now))
+ const late=items.filter(o=>o.end&&o.end<=day(now+3*86400000))
+ const gifts=others.filter(o=>/hediye|ücretsiz|armağan/i.test(o.label+' '+o.title))
+ const fresh=items.filter(o=>o.firstSeen&&now-Date.parse(o.firstSeen)<86400000)
+ const cheap=products.filter(o=>o.price!<500)
+ const back=products.filter(o=>o.restocked&&now-Date.parse(o.restocked)<86400000)
+ const following=items.filter(o=>follow.includes(key(o.brand)))
+ return <>
+ {home&&<div className="row heading homeTitle"><h2>İndirimler</h2><a href={shop}>Tümünü keşfet <ArrowRight size={17}/></a></div>}<Cover items={items}/><Brands/>
+ {!!following.length&&<Section name="Takip ettiklerin" to={url('favoriler')} >{grid(following.slice(0,8),true)}</Section>}
+ {!!products.length&&<Section name="Güncel indirimler" to={url('urunler',{kategori:tab==='Tümü'?'':tab})}>{tabs(['Tümü',...categories.filter(c=>products.some(i=>i.category===c))])}{grid(selection.slice(0,8))}</Section>}
+ {!!codes.length&&<Section name="Haftanın kodları" to={url('kodlar')}>{grid(codes.slice(0,6),true)}</Section>}
+ <div className="promos">{promo('beauty','Güzellik fırsatları',url('kampanyalar',{kategori:'Güzellik'}))}{promo('jewels','Aksesuar seçkisi',url('markalar',{kategori:'Aksesuar',sec:'1'}))}</div>
+ {!!today.length&&<Section name="Bugün fiyatı düşenler" to={url('urunler',{zaman:'dusen'})}>{grid(today.slice(0,8),true)}</Section>}
+ {!!late.length&&<Section name="Kaçırmadan bak" to={url('kampanyalar',{zaman:'son'})}>{grid(late.slice(0,6),true)}</Section>}
+ {!!cheap.length&&<Section name="500 TL altı" to={url('urunler',{fiyat:'500'})}>{grid(cheap.slice(0,8),true)}</Section>}
+ {!!back.length&&<Section name="Yeniden stokta" to={url('urunler',{zaman:'stok'})}>{grid(back.slice(0,8),true)}</Section>}
+ {!!gifts.length&&<Section name="Ücretsiz hediyeler" to={url('kampanyalar',{zaman:'hediye'})}>{grid(gifts.slice(0,6),true)}</Section>}
+ {!!fresh.length&&<Section name="Son 24 saat" to={url('kampanyalar',{zaman:'yeni'})}>{grid(fresh.slice(0,8),true)}</Section>}
+ <a className="guide" href={url('avmler')}><MapPin/><div><h2>İstanbul rehberi</h2><p>{malls.length} AVM’deki mağazaları keşfet</p></div><ArrowRight/></a></>
+ }
+
+ function brandRow(b:string){
+ const count=items.filter(o=>key(o.brand)===key(b)).length
+ const n=malls.filter(m=>m.brands.some(x=>key(x)===key(b))).length
+ return <div className="entry" key={b}><a href={url('markalar',{marka:b})}><b>{b}</b><small>{[count?count+' fırsat':'',n?n+' AVM':''].filter(Boolean).join(' · ')||'Marka'}</small></a>
+ <button aria-label={b+' takibi'} aria-pressed={follow.includes(key(b))} onClick={()=>mark(key(b),true)}><Star size={19} fill={follow.includes(key(b))?'currentColor':'none'}/></button></div>
+ }
+ function mallRow(m:Mall){return <a className="entry" key={m.id} href={url('avmler',{avm:m.id})}><div><b>{m.name}</b><small>{m.side} · {m.brands.length} marka</small></div><ChevronRight size={18}/></a>}
+ function field(placeholder:string){return <label className="find"><Search/><input type="search" autoFocus={modal==='search'} name="q" value={search} onChange={e=>{query(e.target.value);extend(24)}} placeholder={placeholder} aria-label={placeholder}/>{search&&<button type="button" onClick={()=>query('')} aria-label="Temizle"><X/></button>}</label>}
+ function more(n:number){return limit<n&&<button className="more" onClick={()=>extend(limit+36)}>Daha fazla göster <ChevronDown size={17}/></button>}
+ function directory(){
+ const shops=search?(mall?.brands||brands):curated.filter(b=>(mall?.brands||brands).some(x=>key(x)===key(b)))
+ const rows=shops.filter(b=>key(b).includes(key(search))&&(tab!=='Fırsatı olanlar'||items.some(o=>key(o.brand)===key(b))))
+ const places=malls.filter(m=>(tab==='Tümü'||tab===m.side)&&(key(m.name).includes(key(search))||m.brands.some(b=>key(b).includes(key(search)))))
+ return <><div className="heading row"><h1>{mall?.name||(page==='avmler'?'İstanbul AVM’leri':'Markalar')}</h1><a href={url(page==='avmler'?'markalar':'avmler')}>{page==='avmler'?'Markalar':'AVM’ler'} <ArrowRight size={17}/></a></div>
+ {mall&&<><p>{mall.side} Yakası · {mall.brands.length} marka{mall.status!=='ok'?' · Kısmi liste':''}</p><div className="actions"><a href={mall.url} target="_blank" rel="noreferrer">Mağaza rehberi <ArrowUpRight/></a>{mall.offersUrl&&<a href={mall.offersUrl} target="_blank" rel="noreferrer">AVM fırsatları <ArrowUpRight/></a>}</div>
+ <p className="muted">Kampanyaların geçerli olduğu şubeleri marka koşullarından kontrol et.</p></>}
+ {field(page==='avmler'&&!mall?'AVM veya mağaza ara':'Marka ara')}
+ {page==='avmler'&&!mall?<>{tabs(['Tümü','Anadolu','Avrupa'])}<div className="entries">{places.map(mallRow)}</div>{!places.length&&<p>Bu aramayla eşleşen AVM bulunamadı.</p>}</>:<>
+ {tabs(['Tümü','Fırsatı olanlar'])}<small>{rows.length} {search?'marka':'öne çıkan marka'}</small>
+ <div className="entries">{rows.slice(0,limit).map(brandRow)}</div>{more(rows.length)}</>}</>
+ }
+ function listing(){
+ const sort=arg('sirala'),cat=arg('kategori'),when=arg('zaman')
+ const codesOnly=page==='kodlar',fav=page==='favoriler'
+ const pool=page==='urunler'?products:codesOnly?codes:fav?items.filter(o=>has(o.id)||follow.includes(key(o.brand))):page==='kampanyalar'&&!(when||arg('q'))?others:items
+ const subset=pool.filter(o=>(!brand||key(o.brand)===key(brand))&&(!cat||cat===o.category)&&(!arg('kanal')||o.channel===arg('kanal'))&&(!arg('fiyat')||o.price&&o.price<Number(arg('fiyat')))&&
+ (!arg('oran')||pct(o)>=Number(arg('oran')))&&(!arg('q')||key([o.brand,o.title,o.details,o.code,o.category].join(' ')).includes(key(arg('q'))))&&
+ (!when||when==='dusen'&&changed(o,now)||when==='son'&&o.end&&o.end<=day(now+3*86400000)||when==='yeni'&&o.firstSeen&&now-Date.parse(o.firstSeen)<86400000||when==='stok'&&o.restocked&&now-Date.parse(o.restocked)<86400000||when==='hediye'&&/hediye|ücretsiz|armağan/i.test(o.label+' '+o.title))&&
+ (!fav||tab==='Tümü'||(tab==='Kaydettiklerim'?has(o.id):follow.includes(key(o.brand)))))
+ if(sort==='indirim')subset.sort((a,b)=>pct(b)-pct(a))
+ if(sort==='fiyat')subset.sort((a,b)=>(a.price||0)-(b.price||0))
+ if(sort==='yeni')subset.sort((a,b)=>Date.parse(b.firstSeen||b.checked)-Date.parse(a.firstSeen||a.checked))
+ if(sort==='son'||when==='son')subset.sort((a,b)=>(a.end||'9999').localeCompare(b.end||'9999'))
+ const places=malls.filter(m=>m.brands.some(b=>key(b)===key(brand)))
+ const brandLink=Object.entries(feed!.links).find(([k])=>key(k)===key(brand))?.[1]
+ const timeLabels:Record<string,string>={dusen:'Bugün fiyatı düşenler',yeni:'Son 24 saat',son:'Yakında bitiyor',hediye:'Hediyeler',stok:'Yeniden stokta'}
+ const titleText=arg('q')?'“'+arg('q')+'”':brand||timeLabels[when]||(fav?'Favoriler':(cat?cat+' · ':'')+(codesOnly?'İndirim kodları':arg('sec')?'Seçki':pages[page]))
+ const checked=subset.filter(o=>o.status!=='unverified'),other=subset.filter(o=>o.status==='unverified')
+ return <><div className="row heading"><h1>{titleText}</h1>{(brand||arg('q')||when||cat)&&<a href={url(page)}>Tümü <ArrowRight size={18}/></a>}</div>
+ {brand&&<div className="actions"><button onClick={()=>mark(key(brand),true)}>{follow.includes(key(brand))?<><Check/> Takip ediliyor</>:<><Star/> Takip et</>}</button>
+ {brandLink&&<a href={brandLink} target="_blank" rel="noreferrer">Mağazaya git <ArrowUpRight/></a>}</div>}
+ {fav&&<>{tabs(['Tümü','Kaydettiklerim','Takip ettiklerim'])}{!!follow.length&&tab!=='Kaydettiklerim'&&<div className="entries">{brands.filter(b=>follow.includes(key(b))).map(brandRow)}</div>}</>}
+ <div className="row tools"><span>{subset.length} {page==='urunler'?'ürün':'fırsat'}</span><button onClick={()=>show('filter')}><SlidersHorizontal size={17}/> Filtrele ve sırala</button></div>
+ {['kategori','kanal','fiyat','oran','sirala'].some(x=>arg(x))&&<a className="clear" href={url(page,{marka:brand,q:arg('q'),sec:arg('sec')})}>Filtreleri kaldır <X size={14}/></a>}
+ {brand&&<div className="brandFilters">{primary.filter(b=>key(b)!==key(brand)).map(b=><a key={b} href={url('markalar',{marka:b})}>{b}</a>)}</div>}{grid(checked.slice(0,limit))}{more(checked.length)}
+ {!!other.length&&<Section name="Henüz doğrulanmadı">{grid(other)}</Section>}
+ {!subset.length&&<div className="empty">{fav?<Heart/>:<Tag/>}<h3>{fav?'Burada henüz bir şey yok':'Güncel bir eşleşme bulunamadı'}</h3>
+ <p>{fav?'Ürünleri kalple kaydet, beğendiğin markaları yıldızla takip et.':brand?'Bu markada şu an gösterebileceğimiz doğrulanmış bir fırsat yok.':'Aramanı veya filtrelerini değiştirerek tekrar dene.'}</p><a className="primary" href={shop}>Keşfet <ArrowRight/></a></div>}
+ {!!places.length&&<Section name="Bu markanın mağazaları"><p className="muted">Mağazaların kampanyaya katılımı değişebilir.</p><div className="entries">{places.map(mallRow)}</div></Section>}
+ {fav&&<p className="muted">Favorilerin bu cihazda saklanır. Süresi dolan fırsatlar gizlenir.</p>}</>
+ }
+ function filters(){
+ const picklist=(text:string,id:string,opts:string[],labels?:string[])=> <label>{text}<select name={id} defaultValue={arg(id)}><option value="">{id==='sirala'?'Önerilen':'Tümü'}</option>{opts.map((o,i)=><option value={o} key={o}>{labels?.[i]||o}</option>)}</select></label>
+ return <form className="filters pad" method="get" action={url(page)}><h2>Filtrele ve sırala</h2>
+ {['q','zaman','sec'].map(k=>arg(k)&&<input key={k} type="hidden" name={k} value={arg(k)}/>)}
+ {picklist('Sıralama','sirala',page==='urunler'?['indirim','fiyat','yeni']:['yeni','son'],page==='urunler'?['En yüksek indirim','En düşük fiyat','En yeniler']:['En yeniler','Yakında bitecekler'])}
+ {picklist('Kategori','kategori',categories)}
+ {picklist('Marka','marka',all([...items.map(o=>o.brand),...(brand?[brand]:[])]))}
+ {page==='urunler'&&<>{picklist('Fiyat sınırı','fiyat',['500','1000','2000','5000'],['500 TL altı','1.000 TL altı','2.000 TL altı','5.000 TL altı'])}
+ {picklist('En az indirim','oran',['20','30','40','50','60'],['%20','%30','%40','%50','%60'])}</>}
+ {picklist('Geçerli olduğu yer','kanal',all(items.map(o=>o.channel)))}
+ <div className="row"><a href={url(page)}>Temizle</a><button className="primary">Sonuçları göster <ArrowRight/></button></div></form>
+ }
+ function detail(o:Item){
+ const p=o.kind==='product'
+ return <>{p&&<div className="detailPhoto"><Photo item={o}/><span className="discount">−%{pct(o)}</span></div>}
+ <div className="pad detail">
+ <a className="by" href={url('markalar',{marka:o.brand})}>{o.brand} <ChevronRight size={14}/></a>
+ <h2>{fmt(o.title)}</h2>
+ {p&&<>{price(o)}<div className="saving">{money(+(o.old!-o.price!).toFixed(2))} tasarruf</div></>}
+ <p>{o.details}</p>
+ {o.code&&<div className="copybox">{copyBtn(o)}<small>{o.status==='unverified'?'Henüz doğrulanmadı':o.status==='verified'?'Doğrulandı':'Marka duyurdu · Sepette kontrol et'}</small></div>}
+ <dl>{[['Geçerlilik',o.channel],['Son gün',o.end&&date(o.end)],['Renk',o.color],['Bedenler',o.sizes?.join(' · ')],['Son kontrol',date(o.checked,true)]].map(([k,v])=>v?<div className="row" key={k}><dt>{k}</dt><dd>{v}</dd></div>:null)}</dl>
+ {o.history&&o.history.length>1&&<details><summary>Fiyat geçmişi</summary>{o.history.slice(-8).map((x,i)=><div className="row" key={i}>{date(x.date)} <b>{money(x.price)}</b></div>)}</details>}
+ <div className="bottom"><a href={o.url} className="primary" target="_blank" rel="noreferrer">{p?'Ürünü incele':o.code?'Mağazaya git':/üye|kulüp|katıl|club/i.test(o.title)?'Nasıl alınır?':'Koşulları gör'} <ArrowUpRight/></a>{heart(o)}<button aria-label="Paylaş" className="round" onClick={()=>navigator.share?navigator.share({title:o.title,url:location.href}).catch(()=>{}):copy(location.href)}><Share2/></button></div>
+ </div></>
+ }
+ const current=page==='avmler'?'markalar':page
+ const navlink=(k:string,i:number)=>{const Icon=icons[i];return <a key={k} href={url(k)} aria-current={current===k?'page':undefined}><Icon/><span>{k==='markalar'?'Mağazalar':pages[k]}</span></a>}
+ const find=(b:string)=>key(b).includes(key(search))
+ return <>
+ <header><div className="wrap top"><button aria-label="Menü" onClick={()=>show('menu')} className="menu"><Menu/></button><Mast/>
+ <nav>{['','urunler','kodlar','kampanyalar','markalar','avmler'].map(k=><a key={k} href={url(k)} aria-current={page===k?'page':undefined}>{pages[k]}</a>)}</nav>
+ {searchBar(false)}<div className="utils"><button aria-label="Ara" onClick={()=>{query('');show('search')}}><Search/></button><a href={url('favoriler')} aria-label="Favoriler"><Heart fill={saved.length?'currentColor':'none'}/></a></div>
+ </div></header>
+ <main className={'wrap '+(page?'inner':'')}>
+ {(!page||page!=='markalar'&&page!=='avmler'||brand)&&searchBar(true)}
+ {(!navigator.onLine||failed)&&feed&&<div className="warn">Güncelleme alınamadı. Son kaydedilen seçki gösteriliyor.</div>}
+ {!feed?failed?<button className="more" onClick={()=>location.reload()}>Seçki yüklenemedi. Tekrar dene</button>:<div className="loading">VİTRİN</div>:
+ !page?discover():((page==='markalar'&&!brand&&!arg('sec'))||page==='avmler')?directory():listing()}
+ </main>
+ <footer className="wrap"><a href={base}>VİTRİN</a><span>{feed&&'Son tarama · '+date(feed.updated,true)}</span></footer>
+ <nav className="dock">{nav.map(navlink)}</nav>
+ {(modal||picked&&feed)&&<Sheet key={modal||picked} close={close} label={selected?.title||'Menü'}>
+ {modal==='menu'?<div className="pad menuItems"><Mast/>{Object.keys(pages).map(k=><a href={url(k)} key={k}>{pages[k]} <ArrowRight/></a>)}</div>:
+ modal==='filter'?filters():modal==='search'?<div className="pad"><h2>Ara</h2><form action={url('kampanyalar')}>{field('Ürün, marka, AVM veya kod')}</form>
+ {search&&<a className="result" href={url('kampanyalar',{q:search})}>“{search}” için tüm fırsatlar <ArrowRight size={17}/></a>}
+ <div>{(search?brands.filter(find):primary).slice(0,5).map(brandRow)}{search&&malls.filter(m=>find(m.name)).slice(0,3).map(mallRow)}</div>
+ {search&&grid(items.filter(o=>find(o.title+' '+o.brand+' '+o.code)).slice(0,4))}</div>:
+ selected?detail(selected):<div className="pad"><h2>Fırsat güncel değil</h2><a href={shop}>Yeni fırsatları keşfet</a></div>}{toast&&<div role="status" className="toast">{toast}</div>}</Sheet>}
+ {!picked&&!modal&&toast&&<div role="status" className="toast">{toast}</div>}</>
+}
+createRoot(document.getElementById('root')!).render(<App/>)
+if(import.meta.env.PROD&&'serviceWorker' in navigator)navigator.serviceWorker.register(base+'sw.js').catch(()=>{})
+
+

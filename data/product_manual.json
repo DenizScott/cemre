@@ -1,0 +1,66 @@
+[
+  {
+    "id": "p-5c17606eda927d",
+    "brand": "Zara",
+    "kind": "product",
+    "category": "Moda",
+    "title": "Süslü düğmeli çizgili top",
+    "price": 1190,
+    "old": 1990,
+    "url": "https://www.zara.com/tr/tr/cizgili-suslu-dugmeli-top-p02771151.html",
+    "image": "https://static.zara.net/assets/public/8767/86ae/bb77492e84c7/50c6cd5517a9/02771151330-p/02771151330-p.jpg?f=auto&ts=1785241968067&w=560",
+    "checked": "2026-12-14T17:02:36+03:00",
+    "channel": "Online",
+    "color": "Çokrenkli",
+    "firstSeen": "2026-12-14T17:02:36+03:00",
+    "history": [
+      {
+        "date": "2026-12-14",
+        "price": 1190
+      }
+    ]
+  },
+  {
+    "id": "p-e0d4b795e01f24",
+    "brand": "Zara",
+    "kind": "product",
+    "category": "Moda",
+    "title": "Bağcıklı poplin top",
+    "price": 650,
+    "old": 1590,
+    "url": "https://www.zara.com/tr/tr/bagcikli-poplin-top-p04772021.html",
+    "image": "https://static.zara.net/assets/public/4a78/afb2/a33e4ccdaa5a/e47b837c71f3/02180046070-p/02180046070-p.jpg?f=auto&ts=1774452748258&w=560",
+    "checked": "2026-12-14T17:02:36+03:00",
+    "channel": "Online",
+    "color": "Ekru / Siyah",
+    "firstSeen": "2026-12-14T17:02:36+03:00",
+    "history": [
+      {
+        "date": "2026-12-14",
+        "price": 650
+      }
+    ],
+    "details": "Bu üründe özel iade koşulları geçerli."
+  },
+  {
+    "id": "p-7b868d2d45af08",
+    "brand": "Zara",
+    "kind": "product",
+    "category": "Moda",
+    "title": "Puantiyeli korse görünümlü poplin üst",
+    "price": 650,
+    "old": 1290,
+    "url": "https://www.zara.com/tr/tr/korse-kesim-poplin-gomlek-p04772017.html",
+    "image": "https://static.zara.net/assets/public/9d5c/fe3c/ad9b420da092/22b50364403b/04772017084-p/04772017084-p.jpg?f=auto&ts=1784547938733&w=560",
+    "checked": "2026-12-14T17:02:36+03:00",
+    "channel": "Online",
+    "color": "Siyah / Beyaz",
+    "firstSeen": "2026-12-14T17:02:36+03:00",
+    "history": [
+      {
+        "date": "2026-12-14",
+        "price": 650
+      }
+    ]
+  }
+]

@@ -9,3 +9,4 @@ public/feed.json
 public/thumbs/
 public/*.png
 
+.thumb-cache/
