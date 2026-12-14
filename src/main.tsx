@@ -31,6 +31,9 @@ import {
   shop,
   key,
   primary,
+  storesOf,
+  matchesBrand,
+  deadline,
   pages,
   pct,
   money,
@@ -414,7 +417,7 @@ function App() {
     for (const b of [
       ...malls.flatMap((m) => m.brands),
       ...Object.keys(feed?.links || {}),
-      ...items.map((o) => o.brand),
+      ...items.flatMap(storesOf),
       ...primary,
     ])
       if (b && key(b)) map.set(key(b), b);
@@ -451,6 +454,10 @@ function App() {
         Number(primary.includes(b.brand)) - Number(primary.includes(a.brand)),
     );
   const has = (s: string) => saved.includes(s);
+  const follows = (o: Item) =>
+    storesOf(o).some((name) => follow.includes(key(name)));
+  const displayBrand = (o: Item) =>
+    (brand && o.alsoAt?.find((name) => key(name) === key(brand))) || o.brand;
   function mark(k: string, b = false) {
     const old = b ? follow : saved;
     const add = !old.includes(k);
@@ -565,11 +572,14 @@ function App() {
     return (
       <article className={"deal " + o.kind} key={o.id}>
         <button className="dealbody" onClick={() => open(o)}>
-          <div className="by">{o.brand.toUpperCase()}</div>
+          <div className="by">
+            {displayBrand(o).toUpperCase()}
+            {o.alsoAt && " +" + o.alsoAt.length}
+          </div>
           <h3>{o.title}</h3>
           <span className="muted">
             {o.channel}
-            {o.end ? " · " + date(o.end) + " son gün" : ""}
+            {o.end && (o.endTime ? " · Bitiş " + deadline(o) : " · " + deadline(o) + " son gün")}
           </span>
           {o.status === "unverified" && <small>Henüz doğrulanmadı</small>}
         </button>
@@ -646,7 +656,7 @@ function App() {
     const back = products.filter(
       (o) => o.restocked && now - Date.parse(o.restocked) < 86400000,
     );
-    const following = items.filter((o) => follow.includes(key(o.brand)));
+    const following = items.filter(follows);
     return (
       <>
         {home && (
@@ -761,7 +771,7 @@ function App() {
   }
 
   function brandRow(b: string) {
-    const count = items.filter((o) => key(o.brand) === key(b)).length;
+    const count = items.filter((o) => matchesBrand(o, b)).length;
     const n = malls.filter((m) =>
       m.brands.some((x) => key(x) === key(b)),
     ).length;
@@ -844,7 +854,7 @@ function App() {
       (b) =>
         key(b).includes(key(search)) &&
         (tab !== "Fırsatı olanlar" ||
-          items.some((o) => key(o.brand) === key(b))),
+          items.some((o) => matchesBrand(o, b))),
     );
     const places = malls.filter(
       (m) =>
@@ -920,20 +930,20 @@ function App() {
         : codesOnly
           ? codes
           : fav
-            ? items.filter((o) => has(o.id) || follow.includes(key(o.brand)))
+            ? items.filter((o) => has(o.id) || follows(o))
             : page === "kampanyalar" && !(when || arg("q"))
               ? others
               : items;
     const subset = pool.filter(
       (o) =>
-        (!brand || key(o.brand) === key(brand)) &&
+        (!brand || matchesBrand(o, brand)) &&
         (!cat || cat === o.category) &&
         (!arg("kanal") || o.channel === arg("kanal")) &&
         (!arg("fiyat") || (o.price && o.price < Number(arg("fiyat")))) &&
         (!arg("oran") || pct(o) >= Number(arg("oran"))) &&
         (!arg("q") ||
           key(
-            [o.brand, o.title, o.details, o.code, o.sku, o.category].join(" "),
+            [...storesOf(o), o.title, o.details, o.code, o.sku, o.category].join(" "),
           ).includes(key(arg("q")))) &&
         (!when ||
           (when === "dusen" && changed(o, now)) ||
@@ -950,7 +960,7 @@ function App() {
           tab === "Tümü" ||
           (tab === "Kaydettiklerim"
             ? has(o.id)
-            : follow.includes(key(o.brand)))),
+            : follows(o))),
     );
     if (sort === "indirim") subset.sort((a, b) => pct(b) - pct(a));
     if (sort === "fiyat")
@@ -1151,7 +1161,7 @@ function App() {
         {picklist(
           "Marka",
           "marka",
-          all([...items.map((o) => o.brand), ...(brand ? [brand] : [])]),
+          all([...items.flatMap(storesOf), ...(brand ? [brand] : [])]),
         )}
         {page === "urunler" && (
           <>
@@ -1266,8 +1276,8 @@ function App() {
       <>
         {p && <ProductGallery key={o.id} item={o} />}
         <div className="pad detail">
-          <a className="by" href={url("markalar", { marka: o.brand })}>
-            {o.brand} <ChevronRight size={14} />
+          <a className="by" href={url("markalar", { marka: displayBrand(o) })}>
+            {displayBrand(o)} <ChevronRight size={14} />
           </a>
           <h2>{fmt(o.title)}</h2>
           {p && (
@@ -1296,7 +1306,7 @@ function App() {
           <dl>
             {[
               ["Geçerlilik", o.channel],
-              ["Son gün", o.end && date(o.end)],
+              [o.endTime ? "Bitiş" : "Son gün", deadline(o)],
               ["Renk", o.color],
               ["Bedenler", o.sizes?.join(" · ")],
               ["Son kontrol", date(o.checked, true)],
@@ -1521,7 +1531,7 @@ function App() {
                       find(
                         o.title +
                           " " +
-                          o.brand +
+                          storesOf(o).join(" ") +
                           " " +
                           (o.code || "") +
                           " " +

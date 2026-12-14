@@ -101,7 +101,9 @@ def main():
     today = now.date().isoformat()
     groups = defaultdict(list)
     for row in records:
-        if args.priority and row["brand"] not in priority:
+        if args.priority and not any(b in priority for b in [row["brand"], *row.get("alsoAt", [])]):
+            continue
+        if row.get("endTime") and row["end"] == today and now.strftime("%H:%M") >= row["endTime"]:
             continue
         if row.get("proof") and row.get("start", today) <= today <= row.get("end", today):
             groups[row["url"]].append(row)

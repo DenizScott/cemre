@@ -33,10 +33,20 @@ def main():
         checked=datetime.fromisoformat(x['checked'])
         assert checked.tzinfo and x['kind'] in ('product','offer','code'), k
         if x.get("end") and x["end"]<stamp[:10]: continue
+        if "endTime" in raw:
+            assert re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", raw["endTime"]), k
+            if now >= datetime.fromisoformat(f'{x["end"]}T{raw["endTime"]}:00+03:00'):
+                continue
+            x["endTime"] = raw["endTime"]
         if x.get('start') and x["start"]>stamp[:10]:continue
         if checked-now>timedelta(minutes=10): continue
         delta=36 if x['kind']=='product' else 168 if x.get('end') else 72
         if now-checked >= timedelta(hours=delta):continue
+        if "alsoAt" in raw:
+            names = raw["alsoAt"]
+            assert x["kind"] == "offer" and isinstance(names, list) and all(isinstance(s, str) and s.strip() for s in names), k
+            assert len(set([x["brand"], *names])) == len(names) + 1, k
+            x["alsoAt"] = names
         if "shopUrl" in raw:
             # Verify terms on the official source, but send shoppers to eligible products.
             target = raw["shopUrl"]

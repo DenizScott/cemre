@@ -9,7 +9,7 @@
     "old": 1990,
     "url": "https://www.zara.com/tr/tr/cizgili-suslu-dugmeli-top-p02771151.html",
     "image": "https://static.zara.net/assets/public/8767/86ae/bb77492e84c7/50c6cd5517a9/02771151330-p/02771151330-p.jpg?f=auto&ts=1785241968067&w=560",
-    "checked": "2026-12-14T17:02:36+03:00",
+    "checked": "2026-12-14T23:11:28+03:00",
     "channel": "Online",
     "color": "Çokrenkli",
     "firstSeen": "2026-12-14T17:02:36+03:00",
@@ -30,7 +30,7 @@
     "old": 1590,
     "url": "https://www.zara.com/tr/tr/bagcikli-poplin-top-p04772021.html",
     "image": "https://static.zara.net/assets/public/4a78/afb2/a33e4ccdaa5a/e47b837c71f3/02180046070-p/02180046070-p.jpg?f=auto&ts=1774452748258&w=560",
-    "checked": "2026-12-14T17:02:36+03:00",
+    "checked": "2026-12-14T23:11:28+03:00",
     "channel": "Online",
     "color": "Ekru / Siyah",
     "firstSeen": "2026-12-14T17:02:36+03:00",
@@ -52,7 +52,7 @@
     "old": 1290,
     "url": "https://www.zara.com/tr/tr/korse-kesim-poplin-gomlek-p04772017.html",
     "image": "https://static.zara.net/assets/public/9d5c/fe3c/ad9b420da092/22b50364403b/04772017084-p/04772017084-p.jpg?f=auto&ts=1784547938733&w=560",
-    "checked": "2026-12-14T17:02:36+03:00",
+    "checked": "2026-12-14T23:11:28+03:00",
     "channel": "Online",
     "color": "Siyah / Beyaz",
     "firstSeen": "2026-12-14T17:02:36+03:00",
@@ -60,6 +60,28 @@
       {
         "date": "2026-12-14",
         "price": 650
+      }
+    ]
+  },
+  {
+    "brand": "Zara",
+    "kind": "product",
+    "category": "Moda",
+    "title": "Pilili dökümlü pantolon",
+    "price": 850,
+    "old": 1790,
+    "url": "https://www.zara.com/tr/tr/pilili-dokumlu-pantolon-p01255521.html",
+    "image": "https://static.zara.net/assets/public/462c/2ce0/fdcd47278e19/4f1d6784750d/05427503533-p/05427503533-p.jpg?f=auto&ts=1787133591508&w=560",
+    "channel": "Online",
+    "color": "Orta haki",
+    "details": "Az sayıda ürün kaldı. Bedenine göre stok durumunu kontrol et.",
+    "id": "p-92dcaf98c6f0bf",
+    "checked": "2026-12-14T23:11:28+03:00",
+    "firstSeen": "2026-12-14T23:11:28+03:00",
+    "history": [
+      {
+        "price": 850,
+        "date": "2026-12-14"
       }
     ]
   }

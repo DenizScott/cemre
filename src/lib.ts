@@ -4,6 +4,7 @@ export type Item = {
   id: string;
   kind: "product" | "code" | "offer";
   brand: string;
+  alsoAt?: string[];
   title: string;
   details?: string;
   url: string;
@@ -23,6 +24,7 @@ export type Item = {
   channel: string;
   start?: string;
   end?: string;
+  endTime?: string;
   color?: string;
   sizes?: string[];
   status?: string;
@@ -66,8 +68,18 @@ export const key = (s: string) =>
     .replaceAll("stadivarius", "stradivarius")
     .replace(/^emar/, "emaar");
 export const primary = Object.keys(priority);
-export const pct = (o: Item) =>
-  o.old && o.price ? Math.round((1 - o.price / o.old) * 100) : 0;
+export const storesOf = (o: Item) =>
+  o.alsoAt ? [o.brand, ...o.alsoAt] : [o.brand];
+export const matchesBrand = (o: Item, brand: string) =>
+  storesOf(o).some((name) => key(name) === key(brand));
+export const deadline = (o: Item) =>
+  o.end && (o.endTime ? date(o.end) + " " + o.endTime : date(o.end));
+export function pct(o: Item) {
+  if (!o.old || !o.price) return 0;
+  const percent = ((o.old - o.price) * 100) / o.old;
+  // Zara Türkiye displays whole percentage points without rounding up.
+  return o.brand === "Zara" ? Math.floor(percent) : Math.round(percent);
+}
 export const money = (n: number) =>
   n.toLocaleString("tr-TR", { maximumFractionDigits: 2 }) + " TL";
 export const date = (s: string, clock = false) =>
@@ -81,6 +93,7 @@ export const day = (n: number) =>
   new Date(n + 10800000).toISOString().slice(0, 10);
 export const active = (o: Item, now: number) =>
   (!o.end || o.end >= day(now)) &&
+  (!o.endTime || now < Date.parse(o.end + "T" + o.endTime + ":00+03:00")) &&
   (!o.start || o.start <= day(now)) &&
   now - Date.parse(o.checked) <
     (o.kind === "product" ? 36 : o.end ? 168 : 72) * 3600000;
