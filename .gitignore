@@ -1,0 +1,11 @@
+.venv/
+.local/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.env*
+public/feed.json
+public/thumbs/
+public/*.png
+
