@@ -96,11 +96,13 @@ def main():
     cli.add_argument("--priority", action="store_true")
     args = cli.parse_args()
     records = json.loads(DATA.read_text(encoding="utf-8"))
+    priority = json.loads(DATA.with_name("priority.json").read_text(encoding="utf-8"))
     now = datetime.now(TR).replace(microsecond=0)
     today = now.date().isoformat()
     groups = defaultdict(list)
     for row in records:
-        if args.priority and row['brand'] not in {"Sephora","Zara","Beymen","Swarovski","Bershka","Stradivarius","Pull&Bear"}: continue
+        if args.priority and row["brand"] not in priority:
+            continue
         if row.get("proof") and row.get("start", today) <= today <= row.get("end", today):
             groups[row["url"]].append(row)
     with ThreadPoolExecutor(max_workers=5) as pool:

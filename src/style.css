@@ -348,6 +348,11 @@ footer > a,
   font-weight: 550;
   font-size: 19px;
 }
+.labels .pandora {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: 0.095em;
+}
 .labels .zara {
   font: 400 43px/1 Georgia;
   letter-spacing: -0.15em;
@@ -1192,6 +1197,7 @@ summary {
   .labels .zara {
     font-size: 33px;
   }
+  .labels .pandora,
   .labels .sephora {
     font-size: 15px;
   }

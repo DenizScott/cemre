@@ -1,5 +1,47 @@
 [
   {
+    "id": "ed-pandora-club-aralik-2026",
+    "brand": "Pandora",
+    "title": "Club üyelerine seçili takılarda 3 al 2 öde",
+    "kind": "offer",
+    "category": "Aksesuar",
+    "url": "https://tr.pandora.net/tr/threefortwodecember.html",
+    "shopUrl": "https://tr.pandora.net/tr/3-al-2-ode-firsati/",
+    "details": "Pandora Club hesabına giriş yap veya mağazada üyeliğini belirt. Kampanyadan seçtiğin her üç takıdan en ucuzu hediye. Kişiye özel baskı hizmeti hariç. Stoklarla sınırlı ve diğer indirimlerle ya da kodlarla birleştirilemiyor.",
+    "label": "Pandora Club",
+    "channel": "Online ve mağaza",
+    "start": "2026-12-11",
+    "end": "2026-12-31",
+    "proof": "11 Aralık – 31 Aralık 2026|yalnızca Pandora Club üyeleri|tutarı en düşük|3 Al 2 Öde kampanyası seçili ürünlerde|baskı hizmetleri|birleştirilemez",
+    "checked": "2026-12-14T20:08:21+03:00"
+  },
+  {
+    "id": "ed-pandora-club-kupon",
+    "brand": "Pandora",
+    "title": "Hoş geldin ve doğum günü indirimleri",
+    "kind": "offer",
+    "category": "Aksesuar",
+    "url": "https://tr.pandora.net/tr/sss/FAQ.html",
+    "details": "Pandora Club hoş geldin kuponunu üyelikten bir ay sonra e-postayla gönderiyor. Geldiği tarihten itibaren bir ay kullanabilirsin. Doğum gününde gönderilen kupon ise 30 gün geçerli. Kişisel kodunu online ödemede tam fiyatlı takılar için gir. Başka bir indirimle birleştirilemez.",
+    "label": "Kişiye özel",
+    "channel": "Online",
+    "proof": "doğum tarihinizden sonraki 30 gün|üyelik tarihinizden bir ay sonra|bir ay boyunca|tam fiyatlı mücevherde|tekil promosyon kodunuzu",
+    "checked": "2026-12-14T20:08:21+03:00"
+  },
+  {
+    "id": "ed-pandora-kargo",
+    "brand": "Pandora",
+    "title": "2.000 TL üzeri siparişlerde ücretsiz kargo",
+    "kind": "offer",
+    "category": "Aksesuar",
+    "url": "https://tr.pandora.net/tr/",
+    "details": "Pandora Türkiye internet mağazasında sipariş tutarın 2.000 TL’yi geçtiğinde teslimat ücreti ödemezsin.",
+    "label": "Ücretsiz kargo",
+    "channel": "Online",
+    "proof": "2.000 TL üzeri siparişlerde ücretsiz teslimat",
+    "checked": "2026-12-14T20:08:21+03:00"
+  },
+  {
     "id": "ed-strad-ceketler",
     "brand": "Stradivarius",
     "title": "Blazer ve ceketlerde seçili modellere %40",

@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
-import { key, url, active, changed, pct, sortMix } from '../src/lib.ts'
+import { key, url, active, changed, pct, sortMix, primary } from '../src/lib.ts'
+assert.equal(new Set(primary.map(key)).size,primary.length)
+assert.ok(primary.includes('Pandora'))
 for (const [query, name] of [['pull and bear','Pull&Bear'], ['Stadivarius','Stradivarius'], ['EMAR','Emaar'], ['IPEKYOL','İpekyol'],['mac','M·A·C']]) {
   assert.equal(key(query),key(name))
 }

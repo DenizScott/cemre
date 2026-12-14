@@ -37,6 +37,11 @@ def main():
         if checked-now>timedelta(minutes=10): continue
         delta=36 if x['kind']=='product' else 168 if x.get('end') else 72
         if now-checked >= timedelta(hours=delta):continue
+        if "shopUrl" in raw:
+            # Verify terms on the official source, but send shoppers to eligible products.
+            target = raw["shopUrl"]
+            assert x["kind"] == "offer" and url(target) and urlsplit(target).hostname == urlsplit(x["url"]).hostname, k
+            x["shopUrl"] = target
         if x['kind']=='product':
             assert x['old']>x['price']>0 and (not x.get('image') or url(x['image'])), k
             ref=references.get(x['url'], {})

@@ -18,7 +18,9 @@ for item in items:
     if "thumb" in item:
         assert (dist/"thumbs"/item["thumb"]).stat().st_size>150
     assert urlsplit(item["url"]).scheme=="https"
-for brand in ["Zara","Sephora","Swarovski","Bershka","Pull&Bear","Stradivarius","Beymen"]:
+links = json.loads(Path("data/links.json").read_text("utf8"))
+for brand, shop in json.loads(Path("data/priority.json").read_text("utf8")).items():
+    assert urlsplit(links[brand]).hostname == shop["host"], brand
     if not any(i['brand']==brand for i in items):
         print(f"::warning::Review current offers from {brand}")
 for k in ["product","offer","code"]:

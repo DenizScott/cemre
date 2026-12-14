@@ -290,14 +290,7 @@ def fetch(name):
     return result
 
 
-PRIORITY = {
-    "Zara": "www.zara.com",
-    "Sephora": "www.sephora.com.tr",
-    "Stradivarius": "www.stradivarius.com",
-    "Bershka": "www.bershka.com",
-    "Pull&Bear": "www.pullandbear.com",
-    "Swarovski": "www.swarovski.com",
-}
+PRIORITY = json.loads(OUT.with_name("priority.json").read_text(encoding="utf-8"))
 
 
 def catalog_products(node):
@@ -345,14 +338,14 @@ def schema_catalog(brand, doc, url):
             if not path or not image or not isinstance(image, str):
                 continue
             link, photo = urljoin(url, path), urljoin(url, image)
-            if urlsplit(link).hostname != PRIORITY[brand] or link == url or not link.startswith("https://"):
+            if urlsplit(link).hostname != PRIORITY[brand]["host"] or link == url or not link.startswith("https://"):
                 continue
             if not photo.startswith("https://"):
                 continue
             stock = str(offers.get("availability", "")).split("/")[-1]
             if stock not in ("InStock", "LimitedAvailability", "OutOfStock"):
                 continue
-            category = {"Sephora": BEAUTY, "Swarovski": ACCESSORIES}.get(brand, FASHION)
+            category = PRIORITY[brand]["category"]
             try:
                 if 0 < float(offers["price"]) < float(old):
                     yield product(brand, category, item["name"], old, offers["price"], link,
@@ -363,7 +356,7 @@ def schema_catalog(brand, doc, url):
 
 def primary_catalog(pair):
     brand, url = pair
-    if urlsplit(url).hostname != PRIORITY[brand] or not url.startswith("https://"):
+    if urlsplit(url).hostname != PRIORITY[brand]["host"] or not url.startswith("https://"):
         return []
     try:
         response = requests.get(url, timeout=(6, 12))
@@ -408,10 +401,7 @@ def recheck(item):
     """Only reaffirm previously published prices if both are still visible on the product page."""
     try:
         url = item['url']
-        if urlsplit(url).hostname not in {
-            "www.zara.com", "www.swarovski.com", "www.sephora.com.tr", "www.beymen.com",
-            "www.pullandbear.com", "www.bershka.com", "www.stradivarius.com"
-        }:
+        if item["brand"] not in PRIORITY or urlsplit(url).hostname != PRIORITY[item["brand"]]["host"]:
             return
         r = requests.get(url, timeout=(6, 12))
         r.raise_for_status()
@@ -475,7 +465,8 @@ def main():
                 observe(indexed, row)
                 confirmed += 1
         links = read_records(OUT.with_name("links.json"))
-        unlisted = [(name, links[name]) for name in PRIORITY if name not in stores and name in links]
+        unlisted = [(name, links[name]) for name, shop in PRIORITY.items()
+                    if shop.get("catalog", True) and name not in stores and name in links]
         for rows in pool.map(primary_catalog, unlisted):
             for row in rows:
                 observe(indexed, row)

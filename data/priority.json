@@ -1,0 +1,10 @@
+{
+  "Zara": { "host": "www.zara.com", "category": "Moda" },
+  "Pandora": { "host": "tr.pandora.net", "category": "Aksesuar" },
+  "Bershka": { "host": "www.bershka.com", "category": "Moda" },
+  "Beymen": { "host": "www.beymen.com", "category": "Moda", "catalog": false },
+  "Sephora": { "host": "www.sephora.com.tr", "category": "Güzellik" },
+  "Pull&Bear": { "host": "www.pullandbear.com", "category": "Moda" },
+  "Stradivarius": { "host": "www.stradivarius.com", "category": "Moda" },
+  "Swarovski": { "host": "www.swarovski.com", "category": "Aksesuar" }
+}

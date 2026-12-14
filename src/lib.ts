@@ -1,3 +1,5 @@
+import priority from "../data/priority.json" with { type: "json" };
+
 export type Item = {
   id: string;
   kind: "product" | "code" | "offer";
@@ -5,6 +7,7 @@ export type Item = {
   title: string;
   details?: string;
   url: string;
+  shopUrl?: string;
   category: string;
   checked: string;
   price?: number;
@@ -62,15 +65,7 @@ export const key = (s: string) =>
     .replaceAll("pullandbear", "pullbear")
     .replaceAll("stadivarius", "stradivarius")
     .replace(/^emar/, "emaar");
-export const primary = [
-  "Zara",
-  "Bershka",
-  "Beymen",
-  "Sephora",
-  "Pull&Bear",
-  "Stradivarius",
-  "Swarovski",
-];
+export const primary = Object.keys(priority);
 export const pct = (o: Item) =>
   o.old && o.price ? Math.round((1 - o.price / o.old) * 100) : 0;
 export const money = (n: number) =>

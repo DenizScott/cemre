@@ -310,7 +310,6 @@ const curated = [
   "Lacoste",
   "GAP",
   "Guess",
-  "Pandora",
   "M·A·C",
   "KIKO Milano",
   "Watsons",
@@ -1226,7 +1225,11 @@ function App() {
         </p>
         <div className="assist">
           {preferCode(o) && (
-            <a href={o.url} rel="noopener noreferrer" target="_blank">
+            <a
+              href={o.shopUrl || o.url}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
               {o.brand} sitesine git <ArrowUpRight size={15} />
             </a>
           )}
@@ -1331,18 +1334,20 @@ function App() {
               </button>
             ) : (
               <a
-                href={o.url}
+                href={o.shopUrl || o.url}
                 className="primary"
                 target="_blank"
                 rel="noreferrer"
               >
-                {p
-                  ? "Ürünü incele"
-                  : o.code
-                    ? "Mağazaya git"
-                    : /üye|kulüp|katıl|club/i.test(o.title)
-                      ? "Nasıl alınır?"
-                      : "Koşulları gör"}{" "}
+                {o.shopUrl
+                  ? "Ürünleri gör"
+                  : p
+                    ? "Ürünü incele"
+                    : o.code
+                      ? "Mağazaya git"
+                      : /üye|kulüp|katıl|club/i.test(o.title)
+                        ? "Nasıl alınır?"
+                        : "Koşulları gör"}{" "}
                 <ArrowUpRight />
               </a>
             )}
