@@ -1619,3 +1619,80 @@ summary {
     font-size: 13px;
   }
 }
+.detailPhoto .round {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 44px;
+  width: 44px;
+  z-index: 1;
+}
+.prevLook {
+  left: 10px;
+}
+.nextLook {
+  right: 10px;
+}
+.lookCount {
+  position: absolute;
+  bottom: 10px;
+  right: 14px;
+  font-weight: 550;
+  font-size: 13px;
+  padding: 4px 11px;
+  background: #fffe;
+  border-radius: 25px;
+  letter-spacing: 0.05em;
+}
+.fabric {
+  font-size: 14px;
+  color: var(--light);
+  margin: -12px 0 18px;
+}
+.toggleShop {
+  font-size: 13px;
+  border-top: 1px solid #d8d4c9;
+  width: 100%;
+  text-align: left;
+  min-height: 44px;
+  color: var(--light);
+}
+.detail .assist {
+  row-gap: 0;
+  column-gap: 13px;
+  justify-content: space-between;
+}
+.detail .access .assist a {
+  min-height: 44px;
+}
+.detail .bottom .copyShop {
+  padding: 10px 12px;
+  font-size: 15px;
+  gap: 9px;
+}
+.detail:has(.copyShop) .access .row {
+  gap: 10px;
+}
+@media (max-width: 370px) {
+  .detail .bottom .copyShop {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .detail .bottom {
+    gap: 4px;
+  }
+  .detail .assist a {
+    font-size: 13px;
+  }
+}
+@media (max-height: 740px) {
+  .detailPhoto {
+    height: 39dvh;
+  }
+  .detail .bottom {
+    padding-top: 6px;
+  }
+  .detail h2 {
+    font-size: 23px;
+  }
+}

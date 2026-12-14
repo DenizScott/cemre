@@ -42,8 +42,12 @@ def main():
             ref=references.get(x['url'], {})
             if ref.get("sku"):
                 x["sku"]=ref["sku"]
-            if ref.get("alternative") and url(ref["alternative"]):
-                x["alternative"]=ref["alternative"]
+            if ref.get("summary"):
+                x["details"]=ref["summary"]
+                x["fabric"]=ref["fabric"]
+            if ref.get("views"):
+                assert all(re.fullmatch(r"[0-9-]+[.]webp", v) and Path("public/looks",v).is_file() for v in ref["views"])
+                x["views"]=ref["views"]
             if k in thumbs and Path("public/thumbs",thumbs[k]).exists():x['thumb']=thumbs[k]
         if x['kind']=='code':
             assert x['code'].strip() and x.get('status','official') in ('official','verified','unverified'), k

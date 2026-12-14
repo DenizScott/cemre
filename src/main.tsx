@@ -242,6 +242,55 @@ function Photo({ item }: { item: Item }) {
     <div className="blank">{item.brand}</div>
   );
 }
+function ProductGallery({ item }: { item: Item }) {
+  const [slide, setSlide] = useState(0);
+  const count = (item.views?.length || 0) + 1;
+  const start = useRef(0);
+  const step = (d: number) => setSlide((n) => (n + d + count) % count);
+  return (
+    <div
+      className="detailPhoto"
+      onTouchStart={(e) => (start.current = e.touches[0].clientX)}
+      onTouchEnd={(e) => {
+        const delta = e.changedTouches[0].clientX - start.current;
+        if (Math.abs(delta) > 55) step(delta < 0 ? 1 : -1);
+      }}
+    >
+      {slide === 0 ? (
+        <Photo item={item} />
+      ) : (
+        <img
+          key={slide}
+          src={base + "looks/" + item.views![slide - 1]}
+          alt={item.title + " · " + (slide + 1)}
+          onError={() => setSlide(0)}
+        />
+      )}
+      <span className="discount">−%{pct(item)}</span>
+      {count > 1 && (
+        <>
+          <button
+            className="round prevLook"
+            aria-label="Önceki fotoğraf"
+            onClick={() => step(-1)}
+          >
+            <ChevronLeft />
+          </button>
+          <button
+            className="round nextLook"
+            aria-label="Sonraki fotoğraf"
+            onClick={() => step(1)}
+          >
+            <ChevronRight />
+          </button>
+          <span className="lookCount" aria-live="polite">
+            {slide + 1} / {count}
+          </span>
+        </>
+      )}
+    </div>
+  );
+}
 const curated = [
   ...primary,
   "Mango",
@@ -305,6 +354,18 @@ function App() {
   const [search, query] = useState(arg("q"));
   const [limit, extend] = useState(24);
   const [toast, notify] = useState("");
+  const [localMode, preferLocal] = useState(() => read("shopHelp"));
+  function switchShop(brand: string, enabled: boolean) {
+    const next = localMode.filter((b) => b !== brand);
+    if (enabled) next.push(brand);
+    preferLocal(next);
+    try {
+      localStorage.setItem("vitrin.shopHelp", JSON.stringify(next));
+    } catch {}
+    message(
+      enabled ? "Mağaza seçenekleri güncellendi" : "Mağaza bağlantısı etkin",
+    );
+  }
   const [tab, setTab] = useState("Tümü");
   const timer = useRef(0);
   function message(m: string) {
@@ -963,7 +1024,7 @@ function App() {
                 </>
               )}
             </button>
-            {brandLink && (
+            {brandLink && brand !== "Beymen" && !localMode.includes(brand) && (
               <a href={brandLink} target="_blank" rel="noreferrer">
                 Mağazaya git <ArrowUpRight />
               </a>
@@ -1151,13 +1212,22 @@ function App() {
           </button>
         </div>
         <p>
-          Sayfa açılmazsa {o.sku ? "kodu" : "adı"} kopyalayıp{" "}
-          {o.brand === "Beymen" ? "Beymen uygulamasında" : "mağazada"} ara.
+          {preferCode(o)
+            ? o.brand === "Beymen"
+              ? "Beymen bazen tarayıcıdan erişimi sınırlıyor. " +
+                (o.sku ? "Kodu" : "Adı") +
+                " uygulamadaki arama alanına yapıştır."
+              : "Mağaza sayfası açılmıyorsa " +
+                (o.sku ? "kodu" : "adı") +
+                " mağazanın arama alanına yapıştır."
+            : "Bağlantı açılmazsa " +
+              (o.sku ? "kodu" : "adı") +
+              " kopyalayıp mağazada ara."}
         </p>
         <div className="assist">
-          {o.alternative && (
-            <a href={o.alternative} target="_blank" rel="noreferrer">
-              Beymen Club <ArrowUpRight size={15} />
+          {preferCode(o) && (
+            <a href={o.url} rel="noopener noreferrer" target="_blank">
+              {o.brand} sitesine git <ArrowUpRight size={15} />
             </a>
           )}
           <a
@@ -1170,19 +1240,28 @@ function App() {
             <Search size={15} /> Web’de ara
           </a>
         </div>
+        {o.brand !== "Beymen" && (
+          <button
+            className="toggleShop"
+            aria-pressed={localMode.includes(o.brand)}
+            onClick={() => switchShop(o.brand, !localMode.includes(o.brand))}
+          >
+            {localMode.includes(o.brand)
+              ? "Doğrudan bağlantıyı geri getir"
+              : "Mağaza açılmadı · Kopyalamayı öne al"}
+          </button>
+        )}
       </div>
     );
+  }
+  function preferCode(o: Item) {
+    return o.brand === "Beymen" || localMode.includes(o.brand);
   }
   function detail(o: Item) {
     const p = o.kind === "product";
     return (
       <>
-        {p && (
-          <div className="detailPhoto">
-            <Photo item={o} />
-            <span className="discount">−%{pct(o)}</span>
-          </div>
-        )}
+        {p && <ProductGallery key={o.id} item={o} />}
         <div className="pad detail">
           <a className="by" href={url("markalar", { marka: o.brand })}>
             {o.brand} <ChevronRight size={14} />
@@ -1196,9 +1275,9 @@ function App() {
               </div>
             </>
           )}
-          {o.sku && access(o)}
-          <p>{o.details}</p>
-          {!o.sku && access(o)}
+          {o.details && <p>{o.details}</p>}
+          {o.fabric && <div className="fabric">{o.fabric}</div>}
+          {access(o)}
           {o.code && (
             <div className="copybox">
               {copyBtn(o)}
@@ -1238,23 +1317,35 @@ function App() {
             </details>
           )}
           <div className="bottom">
-            <a
-              href={o.url}
-              className="primary"
-              target="_blank"
-              rel="noreferrer"
-            >
-              {p
-                ? o.brand === "Beymen"
-                  ? "Beymen’de aç"
-                  : "Ürünü incele"
-                : o.code
-                  ? "Mağazaya git"
-                  : /üye|kulüp|katıl|club/i.test(o.title)
-                    ? "Nasıl alınır?"
-                    : "Koşulları gör"}{" "}
-              <ArrowUpRight />
-            </a>
+            {preferCode(o) ? (
+              <button
+                className="primary copyShop"
+                onClick={() => copy(o.sku || o.title)}
+              >
+                {o.sku
+                  ? "Ürün kodunu kopyala"
+                  : p
+                    ? "Ürün adını kopyala"
+                    : "Kampanya adını kopyala"}{" "}
+                <Copy size={18} />
+              </button>
+            ) : (
+              <a
+                href={o.url}
+                className="primary"
+                target="_blank"
+                rel="noreferrer"
+              >
+                {p
+                  ? "Ürünü incele"
+                  : o.code
+                    ? "Mağazaya git"
+                    : /üye|kulüp|katıl|club/i.test(o.title)
+                      ? "Nasıl alınır?"
+                      : "Koşulları gör"}{" "}
+                <ArrowUpRight />
+              </a>
+            )}
             {heart(o)}
             <button
               aria-label="Paylaş"

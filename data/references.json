@@ -1,35 +1,50 @@
 {
   "https://www.beymen.com/tr/p_beymen-club-siyah-midi-triko-etek_1628837": {
     "sku": "102175457_999",
-    "alternative": "https://www.beymenclub.com/tr/p_beymen-club-siyah-midi-triko-etek_1628837"
+    "summary": "Yüksek belli, normal kesimli midi etek. Trikoda yarı saydam şeritler var.",
+    "fabric": "%65 Viskoz, %35 Poliamid",
+    "views": [
+      "1628837-2.webp",
+      "1628837-3.webp",
+      "1628837-4.webp",
+      "1628837-5.webp",
+      "1628837-6.webp"
+    ]
   },
   "https://www.beymen.com/tr/p_beymen-club-siyah-midi-triko-etek_1656159": {
     "sku": "102182088_999",
-    "alternative": "https://www.beymenclub.com/tr/p_beymen-club-siyah-midi-triko-etek_1656159"
+    "summary": "Örgü dokulu siyah triko etek. Normal kesimli ve midi boy.",
+    "fabric": "%65 Viskoz, %35 Poliamid"
   },
   "https://www.beymen.com/tr/p_beymen-club-siyah-deri-gomlek_1810226": {
     "sku": "102262222_999",
-    "alternative": "https://www.beymenclub.com/tr/p_beymen-club-siyah-deri-gomlek_1810226"
+    "summary": "Çıtçıtlı deri gömlek. Polo yakalı ve iki cepli.",
+    "fabric": "%100 Kuzu Derisi"
   },
   "https://www.beymen.com/tr/p_beymen-club-vizon-cigarette-deri-pantolon_1831274": {
     "sku": "102260409_025",
-    "alternative": "https://www.beymenclub.com/tr/p_beymen-club-vizon-cigarette-deri-pantolon_1831274"
+    "summary": "Yüksek belli, dar paçalı deri pantolon. Dört cepli.",
+    "fabric": "%100 Kuzu Derisi"
   },
   "https://www.beymen.com/tr/p_beymen-club-acik-haki-payetli-triko-etek_1654837": {
     "sku": "102182089_054",
-    "alternative": "https://www.beymenclub.com/tr/p_beymen-club-acik-haki-payetli-triko-etek_1654837"
+    "summary": "Payetli, ajurlu triko etek. Yüksek bel ve normal kesim.",
+    "fabric": "%45 Pamuk, %45 Poliester, %10 Diğer Lifler"
   },
   "https://www.beymen.com/tr/p_beymen-club-siyah-kapusonlu-kaban_1821895": {
     "sku": "102260390_999",
-    "alternative": "https://www.beymenclub.com/tr/p_beymen-club-siyah-kapusonlu-kaban_1821895"
+    "summary": "Fermuarlı siyah kaban. Kapüşonlu model.",
+    "fabric": "%100 Kuzu Derisi"
   },
   "https://www.beymen.com/tr/p_beymen-club-siyah-kapitoneli-ceket_1811977": {
     "sku": "102260398_999",
-    "alternative": "https://www.beymenclub.com/tr/p_beymen-club-siyah-kapitoneli-ceket_1811977"
+    "summary": "Dik yakalı siyah ceket. Kapitone yüzey ve fermuar kapama.",
+    "fabric": "%100 Kuzu Kürkü"
   },
   "https://www.beymen.com/tr/p_beymen-club-siyah-midi-triko-etek_1397587": {
     "sku": "102038902_999",
-    "alternative": "https://www.beymenclub.com/tr/p_beymen-club-siyah-midi-triko-etek_1397587"
+    "summary": "Yırtmaçlı, ajurlu triko etek. Beli lastikli, normal kesim.",
+    "fabric": "%63 Poliester, %35 Pamuk, %2 Viskoz"
   },
   "https://www.zara.com/tr/tr/cizgili-culotte-pantolon-p02770151.html": {
     "sku": "2770/151/330"

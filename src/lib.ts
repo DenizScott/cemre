@@ -12,7 +12,8 @@ export type Item = {
   history?: { date: string; price: number }[];
   code?: string;
   sku?: string;
-  alternative?: string;
+  fabric?: string;
+  views?: string[];
   image?: string;
   thumb?: string;
   label?: string;

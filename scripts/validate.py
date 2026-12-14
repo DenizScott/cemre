@@ -9,6 +9,12 @@ for route in ["","indirimler",*["indirimler/"+name for name in ["urunler","kodla
 items=json.loads((dist/"feed.json").read_text("utf8"))["items"]
 assert items, "Empty feed"
 for item in items:
+    # Keep a usable in-site product card even if the merchant blocks direct access.
+    assert "alternative" not in item
+    if item["brand"]=="Beymen" and item["kind"]=="product":
+        assert item.get("thumb") or item.get("sku"),item["id"]
+    for name in item.get("views",[]):
+        assert (dist/"looks"/name).is_file()
     if "thumb" in item:
         assert (dist/"thumbs"/item["thumb"]).stat().st_size>150
     assert urlsplit(item["url"]).scheme=="https"
@@ -18,4 +24,3 @@ for brand in ["Zara","Sephora","Swarovski","Bershka","Pull&Bear","Stradivarius",
 for k in ["product","offer","code"]:
     print(k, sum(x['kind']==k for x in items))
 assert (dist/"app-512.png").exists()
-
