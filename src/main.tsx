@@ -121,7 +121,10 @@ function Cover({ items }: { items: Item[] }) {
   const featured = found
     .filter((o) => o.price && o.image && o.thumb)
     .sort((a, b) => pct(b) - pct(a));
-  const pick = featured.find((o) => primary.includes(o.brand)) || featured[0];
+  const pick =
+    featured.find((o) => o.brand === "İpekyol") ||
+    featured.find((o) => primary.includes(o.brand)) ||
+    featured[0];
   const link = pick
     ? url("markalar", { marka: pick.brand, sirala: "indirim", kategori: cat })
     : url("kampanyalar", { kategori: cat });
@@ -870,7 +873,7 @@ function App() {
         (!arg("oran") || pct(o) >= Number(arg("oran"))) &&
         (!arg("q") ||
           key(
-            [o.brand, o.title, o.details, o.code, o.category].join(" "),
+            [o.brand, o.title, o.details, o.code, o.sku, o.category].join(" "),
           ).includes(key(arg("q")))) &&
         (!when ||
           (when === "dusen" && changed(o, now)) ||
@@ -1125,6 +1128,51 @@ function App() {
       </form>
     );
   }
+  function access(o: Item) {
+    const product = o.kind === "product";
+    const label = product ? "Ürün" : "Kampanya";
+    const name = o.title.toLowerCase().startsWith(o.brand.toLowerCase())
+      ? o.title
+      : o.brand + " " + o.title;
+    const phrase = o.sku
+      ? o.brand + " " + o.sku + " " + o.title.split(" · ").pop()
+      : name;
+    return (
+      <div className="access">
+        <div className="row">
+          <strong>{o.sku ? "Ürün kodu" : label + " adı"}</strong>
+          <button
+            onClick={() => copy(o.sku || name)}
+            aria-label={
+              o.sku ? "Ürün kodunu kopyala" : label + " adını kopyala"
+            }
+          >
+            {o.sku || "Kopyala"} <Copy size={15} />
+          </button>
+        </div>
+        <p>
+          Sayfa açılmazsa {o.sku ? "kodu" : "adı"} kopyalayıp{" "}
+          {o.brand === "Beymen" ? "Beymen uygulamasında" : "mağazada"} ara.
+        </p>
+        <div className="assist">
+          {o.alternative && (
+            <a href={o.alternative} target="_blank" rel="noreferrer">
+              Beymen Club <ArrowUpRight size={15} />
+            </a>
+          )}
+          <a
+            href={
+              "https://www.google.com/search?q=" + encodeURIComponent(phrase)
+            }
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Search size={15} /> Web’de ara
+          </a>
+        </div>
+      </div>
+    );
+  }
   function detail(o: Item) {
     const p = o.kind === "product";
     return (
@@ -1148,7 +1196,9 @@ function App() {
               </div>
             </>
           )}
+          {o.sku && access(o)}
           <p>{o.details}</p>
+          {!o.sku && access(o)}
           {o.code && (
             <div className="copybox">
               {copyBtn(o)}
@@ -1195,7 +1245,9 @@ function App() {
               rel="noreferrer"
             >
               {p
-                ? "Ürünü incele"
+                ? o.brand === "Beymen"
+                  ? "Beymen’de aç"
+                  : "Ürünü incele"
                 : o.code
                   ? "Mağazaya git"
                   : /üye|kulüp|katıl|club/i.test(o.title)
@@ -1369,7 +1421,17 @@ function App() {
               {search &&
                 grid(
                   items
-                    .filter((o) => find(o.title + " " + o.brand + " " + o.code))
+                    .filter((o) =>
+                      find(
+                        o.title +
+                          " " +
+                          o.brand +
+                          " " +
+                          (o.code || "") +
+                          " " +
+                          (o.sku || ""),
+                      ),
+                    )
                     .slice(0, 4),
                 )}
             </div>

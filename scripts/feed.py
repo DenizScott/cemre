@@ -22,6 +22,7 @@ def main():
     thumbs=load("public/thumbs/list.json") if Path("public/thumbs/list.json").exists() else {}
     links=load("data/links.json")
     assert all(url(link) for link in links.values())
+    references=load("data/references.json")
     seen=set()
     items=[]
     for raw in rows:
@@ -38,6 +39,11 @@ def main():
         if now-checked >= timedelta(hours=delta):continue
         if x['kind']=='product':
             assert x['old']>x['price']>0 and (not x.get('image') or url(x['image'])), k
+            ref=references.get(x['url'], {})
+            if ref.get("sku"):
+                x["sku"]=ref["sku"]
+            if ref.get("alternative") and url(ref["alternative"]):
+                x["alternative"]=ref["alternative"]
             if k in thumbs and Path("public/thumbs",thumbs[k]).exists():x['thumb']=thumbs[k]
         if x['kind']=='code':
             assert x['code'].strip() and x.get('status','official') in ('official','verified','unverified'), k

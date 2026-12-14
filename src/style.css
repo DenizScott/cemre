@@ -1572,3 +1572,50 @@ summary {
 .deal .by {
   overflow-wrap: anywhere;
 }
+.access {
+  margin: 14px 0;
+  padding: 10px 15px 0;
+  background: #efece5;
+  border-radius: 5px;
+}
+.access .row {
+  font-size: 14px;
+  gap: 6px;
+}
+.access .row strong {
+  font-weight: 560;
+}
+.access .row button,
+.access a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  color: var(--wine);
+  min-height: 42px;
+}
+.access p {
+  font-size: 14px;
+  margin: 1px 0 3px;
+}
+.access .assist {
+  gap: 20px;
+  display: flex;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.detail:has(.access) .access .row button {
+  letter-spacing: 0.02em;
+}
+@media (max-width: 380px) {
+  .access .assist {
+    gap: 12px;
+    font-size: 13px;
+  }
+  .access {
+    padding: 5px 12px 0;
+  }
+  .access .row {
+    font-size: 13px;
+  }
+}
