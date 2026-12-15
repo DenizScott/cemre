@@ -9,7 +9,7 @@
     "old": 1990,
     "url": "https://www.zara.com/tr/tr/cizgili-suslu-dugmeli-top-p02771151.html",
     "image": "https://static.zara.net/assets/public/8767/86ae/bb77492e84c7/50c6cd5517a9/02771151330-p/02771151330-p.jpg?f=auto&ts=1785241968067&w=560",
-    "checked": "2026-12-15T18:54:22+03:00",
+    "checked": "2026-12-16T00:53:27+03:00",
     "channel": "Online",
     "color": "Çokrenkli",
     "firstSeen": "2026-12-14T17:02:36+03:00",
@@ -30,7 +30,7 @@
     "old": 1590,
     "url": "https://www.zara.com/tr/tr/bagcikli-poplin-top-p04772021.html",
     "image": "https://static.zara.net/assets/public/4a78/afb2/a33e4ccdaa5a/e47b837c71f3/02180046070-p/02180046070-p.jpg?f=auto&ts=1774452748258&w=560",
-    "checked": "2026-12-15T18:54:22+03:00",
+    "checked": "2026-12-16T00:53:27+03:00",
     "channel": "Online",
     "color": "Ekru / Siyah",
     "firstSeen": "2026-12-14T17:02:36+03:00",
@@ -52,7 +52,7 @@
     "old": 1290,
     "url": "https://www.zara.com/tr/tr/korse-kesim-poplin-gomlek-p04772017.html",
     "image": "https://static.zara.net/assets/public/9d5c/fe3c/ad9b420da092/22b50364403b/04772017084-p/04772017084-p.jpg?f=auto&ts=1784547938733&w=560",
-    "checked": "2026-12-15T18:54:22+03:00",
+    "checked": "2026-12-16T00:53:27+03:00",
     "channel": "Online",
     "color": "Siyah / Beyaz",
     "firstSeen": "2026-12-14T17:02:36+03:00",
@@ -99,11 +99,53 @@
     "details": "Az sayıda ürün kaldı. Bedenine göre stok durumunu kontrol et.",
     "id": "p-459a6e68fad160",
     "firstSeen": "2026-12-15T18:54:22+03:00",
-    "checked": "2026-12-15T18:54:22+03:00",
+    "checked": "2026-12-16T00:53:27+03:00",
     "history": [
       {
         "date": "2026-12-15",
         "price": 1090
+      }
+    ]
+  },
+  {
+    "id": "p-12461782e6a024",
+    "brand": "Zara",
+    "kind": "product",
+    "category": "Moda",
+    "title": "Çizgili elastik belli pantolon",
+    "price": 1090,
+    "old": 1890,
+    "url": "https://www.zara.com/tr/tr/cizgili-elastik-belli-pantolon-p07818136.html",
+    "image": "https://static.zara.net/assets/public/ae9d/5570/21e54555a38b/7180cd9a0261/07818136614-p/07818136614-p.jpg?f=auto&ts=1784099993281&w=560",
+    "checked": "2026-12-16T00:53:27+03:00",
+    "channel": "Online",
+    "color": "Yanmış turuncu",
+    "firstSeen": "2026-12-16T00:53:27+03:00",
+    "history": [
+      {
+        "date": "2026-12-16",
+        "price": 1090
+      }
+    ]
+  },
+  {
+    "id": "p-12f52f38a9527f",
+    "brand": "Zara",
+    "kind": "product",
+    "category": "Moda",
+    "title": "Dökümlü palazzo pantolon",
+    "price": 650,
+    "old": 1190,
+    "url": "https://www.zara.com/tr/tr/dokumlu-palazzo-pantolon-p05580005.html",
+    "image": "https://static.zara.net/assets/public/6860/2afb/96f34c8d925e/d3d2e476256f/05580004725-p/05580004725-p.jpg?f=auto&ts=1782145912945&w=560",
+    "checked": "2026-12-16T00:53:27+03:00",
+    "channel": "Online",
+    "color": "Tereyağı",
+    "firstSeen": "2026-12-16T00:53:27+03:00",
+    "history": [
+      {
+        "date": "2026-12-16",
+        "price": 650
       }
     ]
   }
