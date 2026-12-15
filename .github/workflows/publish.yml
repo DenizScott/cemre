@@ -3,7 +3,11 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '23 */2 * * *'
+    # UTC. Pick the scope from the trigger, even if the runner starts late.
+    - cron: '58 2,4,8,10,14,16,20,22 * * *' # priority
+    - cron: '58 6,12,18 * * *'             # full
+    - cron: '58 0 * * 0,2-6'               # full except Monday
+    - cron: '58 0 * * 1'                   # Monday with malls
   workflow_dispatch:
     inputs:
       refresh:
@@ -40,12 +44,16 @@ jobs:
         if: github.event_name != 'push'
         env:
           MODE: ${{ inputs.refresh }}
+          SCHEDULE: ${{ github.event.schedule }}
         shell: bash
         run: |
           mode="${MODE:-priority}"
           if [ "$GITHUB_EVENT_NAME" = schedule ]; then
-            if (( 10#$(date -u +%H) % 6 == 0 )); then mode=all; fi
-            if [[ "$(date -u +%u-%H)" == "1-00" ]]; then mode=weekly; fi
+            case "$SCHEDULE" in
+              '58 0 * * 1') mode=weekly ;;
+              '58 6,12,18 * * *'|'58 0 * * 0,2-6') mode=all ;;
+              *) mode=priority ;;
+            esac
           fi
           if [ "$mode" = publish ]; then exit 0; fi
           if [ "$mode" = weekly ]; then python scripts/malls.py; fi
