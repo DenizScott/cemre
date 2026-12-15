@@ -419,7 +419,11 @@ def recheck(item):
             return
         if re.search("tükendi|stokta (?:kalmadı|yok)|coming soon|bana bildir", body, re.I):
             return
-        return dict(item, checked=NOW.isoformat())
+        # An orderable item can return after an earlier sold-out observation.
+        available = dict(item, checked=NOW.isoformat())
+        if available.pop("soldOut", False):
+            available.pop("end", None)
+        return available
     except (requests.RequestException, TypeError, ValueError):
         return
 
