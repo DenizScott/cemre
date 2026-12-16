@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { key, url, active, changed, pct, sortMix, primary, matchesBrand, deadline } from '../src/lib.ts'
+import { key, url, active, changed, pct, sortMix, primary, matchesBrand, matchesSearch, storesOf, deadline } from '../src/lib.ts'
 assert.equal(new Set(primary.map(key)).size,primary.length)
 assert.ok(primary.includes('Pandora'))
 for (const [query, name] of [['pull and bear','Pull&Bear'], ['Stadivarius','Stradivarius'], ['EMAR','Emaar'], ['IPEKYOL','İpekyol'],['mac','M·A·C']]) {
@@ -19,6 +19,15 @@ const shared = {brand:'Zara',alsoAt:['Bershka','Pull&Bear']}
 assert.ok(matchesBrand(shared,'ZARA'))
 assert.ok(matchesBrand(shared,'pull and bear'))
 assert.ok(!matchesBrand(shared,'Zara Home'))
+const designer = {brand:"Tom Ford", store:"Beymen", title:"Ombre Leather", sku:"123_01"}
+assert.deepEqual(storesOf(designer), ["Beymen", "Tom Ford"])
+assert.ok(matchesBrand(designer,"Beymen"))
+assert.ok(matchesBrand(designer,"Tom Ford"))
+assert.ok(!matchesBrand(designer,"Beymen Club"))
+assert.ok(matchesSearch(designer, "Beymen tom ford"))
+assert.ok(matchesSearch(designer, "Tom ford beymen"))
+assert.ok(matchesSearch(designer, "Beymen 123_01"))
+assert.ok(!matchesSearch(designer, "Beymen Byredo"))
 assert.ok(!active({...offer,kind:'product',end:undefined},before+36*3600000))
 assert.ok(!active({...offer,end:undefined},before+72*3600000))
 assert.equal(pct({price:1190,old:1990}),40)

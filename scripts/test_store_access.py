@@ -57,7 +57,7 @@ def test_browser(browser, root, width):
         if meta.get('sku') not in ['102175457_999','2770/151/330']:
             continue
         thumb=hashlib.sha256(record['image'].encode()).hexdigest()[:20]+'.webp'
-        items.append(dict(record,**meta,thumb=thumb,checked=datetime.now(timezone.utc).isoformat()))
+        items.append({**record, **meta, "thumb":thumb, "checked":datetime.now(timezone.utc).isoformat()})
     fixture['items']=items
     item=next(x for x in items if x['sku']=='102175457_999')
     def view(product):

@@ -12,6 +12,7 @@ from urllib.parse import parse_qs, urljoin, urlsplit
 
 import requests
 from lxml import html
+import beymen
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "products.json"
@@ -397,11 +398,33 @@ def observe(index, record):
     index[key] = row
 
 
+def merge_beymen(index, observations):
+    existing = {beymen.item_number(p["url"]): p for p in index.values()
+                if p.get("store") == "Beymen"}
+    for raw in observations:
+        number = beymen.item_number(raw["url"])
+        if not number or not beymen.photo_url(raw["image"]):
+            continue
+        last = existing.get(number)
+        data = dict(raw)
+        if last:
+            # The numeric product id is stable when a product slug changes.
+            data["category"] = last["category"]
+            if last.get("sku"):
+                data["sku"] = last["sku"]
+        row = product(new=data.pop("price"), **data)
+        if last:
+            row["id"] = last["id"]
+        observe(index, row)
+        existing[number] = index[row["id"]]
+
+
 def recheck(item):
     """Only reaffirm previously published prices if both are still visible on the product page."""
     try:
         url = item['url']
-        if item["brand"] not in PRIORITY or urlsplit(url).hostname != PRIORITY[item["brand"]]["host"]:
+        store = item.get("store", item["brand"])
+        if store not in PRIORITY or urlsplit(url).hostname != PRIORITY[store]["host"]:
             return
         r = requests.get(url, timeout=(6, 12))
         r.raise_for_status()
@@ -431,6 +454,7 @@ def recheck(item):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--priority', action='store_true')
+    parser.add_argument('--merge-only', action='store_true', help='Merge reviewed observations without a network scan')
     args = parser.parse_args()
     existing = read_records(OUT)
     indexed = {p["id"]: p for p in existing}
@@ -441,17 +465,36 @@ def main():
     spotlight = [row for filename in feeds for row in read_records(OUT.with_name(filename))]
     by_url = {row['url']: row for row in sorted(spotlight, key=lambda x: x["checked"])}
     known = {p["url"]: p["id"] for p in existing}
+    store_ids = {beymen.item_number(p["url"]): p["id"] for p in existing
+                 if p.get("store") == "Beymen"}
     for url, row in by_url.items():
         if url in known:
             row['id'] = known[url]
+        elif row.get("store") == "Beymen":
+            number = beymen.item_number(url)
+            if number:
+                row["id"] = store_ids.setdefault(number, row["id"])
     for row in by_url.values():
         observe(indexed, row)
     confirmed = 0
-    with ThreadPoolExecutor(4) as pool:
+    if not args.merge_only:
+        confirmed = scan(indexed, by_url, args.priority)
+    tmp = OUT.with_suffix(".tmp")
+    tmp.write_text(json.dumps(list(indexed.values()), ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+    os.replace(tmp, OUT)
+    print("Ürün kontrolü", confirmed, "/", len(indexed))
+
+
+def scan(indexed, by_url, priority):
+    confirmed = 0
+    with ThreadPoolExecutor(5) as pool:
+        catalog = pool.submit(beymen.scan)
         # One product per store at a time, with no retries on denied requests.
         stores = {}
         for row in by_url.values():
-            stores.setdefault(row["brand"], []).append(row)
+            store = row.get("store", row["brand"])
+            if store != "Beymen":
+                stores.setdefault(store, []).append(row)
         def per_store(rows):
             # Rotate the starting point so a retired URL cannot block the whole selection.
             offset = int(NOW.timestamp() // 7200) % len(rows)
@@ -470,24 +513,24 @@ def main():
                 confirmed += 1
         links = read_records(OUT.with_name("links.json"))
         unlisted = [(name, links[name]) for name, shop in PRIORITY.items()
-                    if shop.get("catalog", True) and name not in stores and name in links]
+                    if name != "Beymen" and name not in stores and name in links]
         for rows in pool.map(primary_catalog, unlisted):
             for row in rows:
                 observe(indexed, row)
                 confirmed += 1
-        if not args.priority:
+        if not priority:
             for rows in pool.map(fetch, PAGES):
                 for row in rows:
                     observe(indexed, row)
                     confirmed += 1
-    if not confirmed and not args.priority:
+        rows = catalog.result()
+        merge_beymen(indexed, rows)
+        confirmed += len(rows)
+    if not confirmed and not priority:
         sys.exit("Ürün güncellemesi başarısız. Mevcut kayıtlar korundu.")
-    if args.priority and not confirmed:
+    if priority and not confirmed:
         print("Öncelikli ürünler HTTP üzerinden doğrulanamadı. Son kontrol tarihleri korunuyor.")
-    tmp = OUT.with_suffix(".tmp")
-    tmp.write_text(json.dumps(list(indexed.values()), ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
-    os.replace(tmp, OUT)
-    print("Ürün kontrolü", confirmed, "/", len(indexed))
+    return confirmed
 
 
 if __name__ == "__main__":

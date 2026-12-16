@@ -32,7 +32,9 @@ import {
   key,
   primary,
   storesOf,
+  storeOf,
   matchesBrand,
+  matchesSearch,
   deadline,
   pages,
   pct,
@@ -126,7 +128,7 @@ function Cover({ items }: { items: Item[] }) {
     .sort((a, b) => pct(b) - pct(a));
   const pick =
     featured.find((o) => o.brand === "İpekyol") ||
-    featured.find((o) => primary.includes(o.brand)) ||
+    featured.find((o) => primary.includes(storeOf(o))) ||
     featured[0];
   const link = pick
     ? url("markalar", { marka: pick.brand, sirala: "indirim", kategori: cat })
@@ -425,14 +427,21 @@ function App() {
   }, [malls, items, feed]);
   const brand = arg("marka"),
     mall = malls.find((m) => m.id === arg("avm"));
+  const beymen = key(brand) === "beymen" && (page === "markalar" || page === "urunler");
+  const storeItems = beymen ? items.filter((o) => o.store === "Beymen") : [];
+  const labels = all(storeItems.map((o) => o.brand));
+  const availableCategories = categories.filter((c) => items.some((o) => o.category === c));
+  const storeCategories = availableCategories.filter((c) =>
+    storeItems.some((o) => o.category === c && (!arg("etiket") || key(o.brand) === key(arg("etiket")))),
+  );
   const selected = items.find((i) => i.id === picked);
   const products = sortMix(
     items
       .filter((o) => o.kind === "product")
       .sort((a, b) => {
         const rank = (o: Item) =>
-          curatedKeys.includes(key(o.brand))
-            ? curatedKeys.indexOf(key(o.brand))
+          curatedKeys.includes(key(storeOf(o)))
+            ? curatedKeys.indexOf(key(storeOf(o)))
             : 999;
         return (
           rank(a) - rank(b) ||
@@ -552,6 +561,7 @@ function App() {
           <div className="by">
             {o.brand === "İpekyol" ? "İPEKYOL" : o.brand.toUpperCase()}
           </div>
+          {o.store && !beymen && <div className="seller">{o.store}’de</div>}
           <div className="pname">{fmt(o.title)}</div>
           {price(o)}
           {o.details && /sepette|kart ile|üyelere/i.test(o.details) && (
@@ -934,17 +944,15 @@ function App() {
             : page === "kampanyalar" && !(when || arg("q"))
               ? others
               : items;
-    const subset = pool.filter(
+    let subset = pool.filter(
       (o) =>
         (!brand || matchesBrand(o, brand)) &&
+        (!beymen || !arg("etiket") || (o.store === "Beymen" && key(o.brand) === key(arg("etiket")))) &&
         (!cat || cat === o.category) &&
         (!arg("kanal") || o.channel === arg("kanal")) &&
         (!arg("fiyat") || (o.price && o.price < Number(arg("fiyat")))) &&
         (!arg("oran") || pct(o) >= Number(arg("oran"))) &&
-        (!arg("q") ||
-          key(
-            [...storesOf(o), o.title, o.details, o.code, o.sku, o.category].join(" "),
-          ).includes(key(arg("q")))) &&
+        (!arg("q") || matchesSearch(o, arg("q"))) &&
         (!when ||
           (when === "dusen" && changed(o, now)) ||
           (when === "son" && o.end && o.end <= day(now + 3 * 86400000)) ||
@@ -962,9 +970,18 @@ function App() {
             ? has(o.id)
             : follows(o))),
     );
+    if (beymen && !sort) {
+      const deals = subset.filter((o) => o.kind !== "product");
+      const stock = subset.filter((o) => o.kind === "product").sort((a, b) =>
+        categories.indexOf(a.category) - categories.indexOf(b.category) ||
+        pct(b) - pct(a),
+      );
+      const mixed = sortMix(stock, (o) => o.brand);
+      subset = [...sortMix(mixed, (o) => o.category), ...deals];
+    }
     if (sort === "indirim") subset.sort((a, b) => pct(b) - pct(a));
     if (sort === "fiyat")
-      subset.sort((a, b) => (a.price || 0) - (b.price || 0));
+      subset.sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity));
     if (sort === "yeni")
       subset.sort(
         (a, b) =>
@@ -1033,9 +1050,9 @@ function App() {
                 </>
               )}
             </button>
-            {brandLink && brand !== "Beymen" && !localMode.includes(brand) && (
+            {brandLink && !localMode.includes(brand) && (
               <a href={brandLink} target="_blank" rel="noreferrer">
-                Mağazaya git <ArrowUpRight />
+                {beymen ? "Beymen Outlet" : "Mağazaya git"} <ArrowUpRight />
               </a>
             )}
           </div>
@@ -1050,15 +1067,42 @@ function App() {
             )}
           </>
         )}
+        {beymen && (labels.length > 0 || arg("etiket")) && (
+          <div className="storeFilters">
+            {([
+              ["etiket", "Ürün markası", "Tüm markalar", labels],
+              ["kategori", "Kategori", "Tüm kategoriler", storeCategories],
+            ] as const).map(([id, name, placeholder, options]) => (
+                <label key={id}>
+                  {name} · {options.length}
+                  <select
+                    aria-label={name}
+                    value={arg(id)}
+                    onChange={(e) => {
+                      const next = new URL(location.href);
+                      if (e.target.value) next.searchParams.set(id, e.target.value);
+                      else next.searchParams.delete(id);
+                      if (id === "etiket") next.searchParams.delete("kategori");
+                      location.assign(next);
+                    }}
+                  >
+                    <option value="">{placeholder}</option>
+                    {arg(id) && !options.includes(arg(id)) && <option>{arg(id)}</option>}
+                    {options.map((label) => <option key={label}>{label}</option>)}
+                  </select>
+                </label>
+            ))}
+          </div>
+        )}
         <div className="row tools">
           <span>
-            {pickedRows.length} {page === "urunler" ? "ürün" : "fırsat"}
+            {pickedRows.length} {page === "urunler" || tab === "Ürünler" || (beymen && arg("etiket")) ? "ürün" : "fırsat"}
           </span>
           <button onClick={() => show("filter")}>
             <SlidersHorizontal size={17} /> Filtrele ve sırala
           </button>
         </div>
-        {["kategori", "kanal", "fiyat", "oran", "sirala"].some((x) =>
+        {["kategori", "kanal", "fiyat", "oran", "sirala", "etiket"].some((x) =>
           arg(x),
         ) && (
           <a
@@ -1068,7 +1112,7 @@ function App() {
             Filtreleri kaldır <X size={14} />
           </a>
         )}
-        {brand && (
+        {brand && !beymen && (
           <div className="brandFilters">
             {primary.map((b) => (
               <a
@@ -1152,18 +1196,19 @@ function App() {
         {picklist(
           "Sıralama",
           "sirala",
-          page === "urunler" ? ["indirim", "fiyat", "yeni"] : ["yeni", "son"],
-          page === "urunler"
-            ? ["En yüksek indirim", "En düşük fiyat", "En yeniler"]
+          page === "urunler" || beymen ? ["indirim", "fiyat", "yeni", "son"] : ["yeni", "son"],
+          page === "urunler" || beymen
+            ? ["En yüksek indirim", "En düşük fiyat", "En yeniler", "Yakında bitecekler"]
             : ["En yeniler", "Yakında bitecekler"],
         )}
-        {picklist("Kategori", "kategori", categories)}
+        {picklist("Kategori", "kategori", availableCategories)}
+        {beymen && picklist("Beymen’deki marka", "etiket", labels)}
         {picklist(
           "Marka",
           "marka",
           all([...items.flatMap(storesOf), ...(brand ? [brand] : [])]),
         )}
-        {page === "urunler" && (
+        {(page === "urunler" || beymen) && (
           <>
             {picklist(
               "Fiyat sınırı",
@@ -1190,7 +1235,7 @@ function App() {
           all(items.map((o) => o.channel)),
         )}
         <div className="row">
-          <a href={url(page)}>Temizle</a>
+          <a href={url(page, beymen ? { marka: brand } : {})}>Temizle</a>
           <button className="primary">
             Sonuçları göster <ArrowRight />
           </button>
@@ -1205,7 +1250,7 @@ function App() {
       ? o.title
       : o.brand + " " + o.title;
     const phrase = o.sku
-      ? o.brand + " " + o.sku + " " + o.title.split(" · ").pop()
+      ? storeOf(o) + " " + o.sku + " " + name
       : name;
     return (
       <div className="access">
@@ -1222,7 +1267,7 @@ function App() {
         </div>
         <p>
           {preferCode(o)
-            ? o.brand === "Beymen"
+            ? storeOf(o) === "Beymen"
               ? "Beymen bazen tarayıcıdan erişimi sınırlıyor. " +
                 (o.sku ? "Kodu" : "Adı") +
                 " uygulamadaki arama alanına yapıştır."
@@ -1240,7 +1285,7 @@ function App() {
               rel="noopener noreferrer"
               target="_blank"
             >
-              {o.brand} sitesine git <ArrowUpRight size={15} />
+              {storeOf(o)} sitesine git <ArrowUpRight size={15} />
             </a>
           )}
           <a
@@ -1253,7 +1298,7 @@ function App() {
             <Search size={15} /> Web’de ara
           </a>
         </div>
-        {o.brand !== "Beymen" && (
+        {storeOf(o) !== "Beymen" && (
           <button
             className="toggleShop"
             aria-pressed={localMode.includes(o.brand)}
@@ -1268,7 +1313,7 @@ function App() {
     );
   }
   function preferCode(o: Item) {
-    return o.brand === "Beymen" || localMode.includes(o.brand);
+    return storeOf(o) === "Beymen" || localMode.includes(o.brand);
   }
   function detail(o: Item) {
     const p = o.kind === "product";
@@ -1279,6 +1324,11 @@ function App() {
           <a className="by" href={url("markalar", { marka: displayBrand(o) })}>
             {displayBrand(o)} <ChevronRight size={14} />
           </a>
+          {o.store && (
+            <a className="by retailer" href={url("markalar", { marka: o.store })}>
+              {o.store}’de <ChevronRight size={14} />
+            </a>
+          )}
           <h2>{fmt(o.title)}</h2>
           {p && (
             <>
@@ -1527,17 +1577,7 @@ function App() {
               {search &&
                 grid(
                   items
-                    .filter((o) =>
-                      find(
-                        o.title +
-                          " " +
-                          storesOf(o).join(" ") +
-                          " " +
-                          (o.code || "") +
-                          " " +
-                          (o.sku || ""),
-                      ),
-                    )
+                    .filter((o) => matchesSearch(o, search))
                     .slice(0, 4),
                 )}
             </div>

@@ -4,6 +4,7 @@ export type Item = {
   id: string;
   kind: "product" | "code" | "offer";
   brand: string;
+  store?: string;
   alsoAt?: string[];
   title: string;
   details?: string;
@@ -68,10 +69,16 @@ export const key = (s: string) =>
     .replaceAll("stadivarius", "stradivarius")
     .replace(/^emar/, "emaar");
 export const primary = Object.keys(priority);
+export const storeOf = (o: Item) => o.store || o.brand;
 export const storesOf = (o: Item) =>
-  o.alsoAt ? [o.brand, ...o.alsoAt] : [o.brand];
+  o.store && o.store !== o.brand ? [o.store, o.brand] : [o.brand, ...(o.alsoAt || [])];
 export const matchesBrand = (o: Item, brand: string) =>
   storesOf(o).some((name) => key(name) === key(brand));
+export function matchesSearch(o: Item, search: string) {
+  const text = key([...storesOf(o), o.title, o.details, o.code, o.sku, o.category, o.color].join(" "));
+  return text.includes(key(search)) ||
+    search.trim().split(/\s+/).every((word) => text.includes(key(word)));
+}
 export const deadline = (o: Item) =>
   o.end && (o.endTime ? date(o.end) + " " + o.endTime : date(o.end));
 export function pct(o: Item) {
@@ -81,7 +88,10 @@ export function pct(o: Item) {
   return o.brand === "Zara" ? Math.floor(percent) : Math.round(percent);
 }
 export const money = (n: number) =>
-  n.toLocaleString("tr-TR", { maximumFractionDigits: 2 }) + " TL";
+  n.toLocaleString("tr-TR", {
+    minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
+    maximumFractionDigits: 2,
+  }) + " TL";
 export const date = (s: string, clock = false) =>
   new Date(s).toLocaleString("tr-TR", {
     timeZone: "Europe/Istanbul",
@@ -117,12 +127,13 @@ export function url(page = "", params: Record<string, string> = {}) {
   ).toString();
   return shop + (page ? page + "/" : "") + (search ? "?" + search : "");
 }
-export const categories = ["Moda", "Güzellik", "Aksesuar", "Ayakkabı"];
-export function sortMix(rows: Item[]) {
+export const categories = ["Moda", "Güzellik", "Aksesuar", "Ayakkabı", "Ev", "Yaşam", "Çocuk", "Elektronik"];
+export function sortMix(rows: Item[], group: (o: Item) => string = storeOf) {
   const map = new Map<string, Item[]>();
   for (const x of rows) {
-    if (!map.has(x.brand)) map.set(x.brand, []);
-    map.get(x.brand)!.push(x);
+    const name = group(x);
+    if (!map.has(name)) map.set(name, []);
+    map.get(name)!.push(x);
   }
   return [...map.values()]
     .flatMap((g, b) => g.map((o, i) => ({ o, i, b })))

@@ -26,7 +26,7 @@ def main():
     seen=set()
     items=[]
     for raw in rows:
-        x={k:v for k,v in raw.items() if k in set("id brand title details price old kind image channel category url sizes color history checked start end code label status firstSeen restocked".split())}
+        x={k:v for k,v in raw.items() if k in set("id brand store title details price old kind image channel category url sku sizes color history checked start end code label status firstSeen restocked".split())}
         k=x["id"]
         assert k not in seen and x['brand'] and x['title'] and url(x['url']), k
         seen.add(k)
@@ -53,6 +53,9 @@ def main():
             assert x["kind"] == "offer" and url(target) and urlsplit(target).hostname == urlsplit(x["url"]).hostname, k
             x["shopUrl"] = target
         if x['kind']=='product':
+            if x.get("store") == "Beymen":
+                assert urlsplit(x['url']).hostname == "www.beymen.com" and x.get("image"), k
+                assert urlsplit(x['image']).hostname == "cdn.beymen.com", k
             assert x['old']>x['price']>0 and (not x.get('image') or url(x['image'])), k
             ref=references.get(x['url'], {})
             if ref.get("sku"):

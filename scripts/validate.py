@@ -11,7 +11,7 @@ assert items, "Empty feed"
 for item in items:
     # Keep a usable in-site product card even if the merchant blocks direct access.
     assert "alternative" not in item
-    if item["brand"]=="Beymen" and item["kind"]=="product":
+    if item.get("store",item["brand"])=="Beymen" and item["kind"]=="product":
         assert item.get("thumb") or item.get("sku"),item["id"]
     for name in item.get("views",[]):
         assert (dist/"looks"/name).is_file()
@@ -21,7 +21,7 @@ for item in items:
 links = json.loads(Path("data/links.json").read_text("utf8"))
 for brand, shop in json.loads(Path("data/priority.json").read_text("utf8")).items():
     assert urlsplit(links[brand]).hostname == shop["host"], brand
-    if not any(i['brand']==brand for i in items):
+    if not any(i['brand']==brand or i.get("store")==brand for i in items):
         print(f"::warning::Review current offers from {brand}")
 for k in ["product","offer","code"]:
     print(k, sum(x['kind']==k for x in items))
