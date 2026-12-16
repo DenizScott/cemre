@@ -9,7 +9,7 @@
     "old": 1990,
     "url": "https://www.zara.com/tr/tr/cizgili-suslu-dugmeli-top-p02771151.html",
     "image": "https://static.zara.net/assets/public/8767/86ae/bb77492e84c7/50c6cd5517a9/02771151330-p/02771151330-p.jpg?f=auto&ts=1785241968067&w=560",
-    "checked": "2026-12-16T00:53:27+03:00",
+    "checked": "2026-12-16T10:53:28+03:00",
     "channel": "Online",
     "color": "Çokrenkli",
     "firstSeen": "2026-12-14T17:02:36+03:00",
@@ -30,7 +30,7 @@
     "old": 1590,
     "url": "https://www.zara.com/tr/tr/bagcikli-poplin-top-p04772021.html",
     "image": "https://static.zara.net/assets/public/4a78/afb2/a33e4ccdaa5a/e47b837c71f3/02180046070-p/02180046070-p.jpg?f=auto&ts=1774452748258&w=560",
-    "checked": "2026-12-16T00:53:27+03:00",
+    "checked": "2026-12-16T10:53:28+03:00",
     "channel": "Online",
     "color": "Ekru / Siyah",
     "firstSeen": "2026-12-14T17:02:36+03:00",
@@ -52,7 +52,7 @@
     "old": 1290,
     "url": "https://www.zara.com/tr/tr/korse-kesim-poplin-gomlek-p04772017.html",
     "image": "https://static.zara.net/assets/public/9d5c/fe3c/ad9b420da092/22b50364403b/04772017084-p/04772017084-p.jpg?f=auto&ts=1784547938733&w=560",
-    "checked": "2026-12-16T00:53:27+03:00",
+    "checked": "2026-12-16T10:53:28+03:00",
     "channel": "Online",
     "color": "Siyah / Beyaz",
     "firstSeen": "2026-12-14T17:02:36+03:00",
@@ -117,7 +117,7 @@
     "old": 1890,
     "url": "https://www.zara.com/tr/tr/cizgili-elastik-belli-pantolon-p07818136.html",
     "image": "https://static.zara.net/assets/public/ae9d/5570/21e54555a38b/7180cd9a0261/07818136614-p/07818136614-p.jpg?f=auto&ts=1784099993281&w=560",
-    "checked": "2026-12-16T00:53:27+03:00",
+    "checked": "2026-12-16T10:53:28+03:00",
     "channel": "Online",
     "color": "Yanmış turuncu",
     "firstSeen": "2026-12-16T00:53:27+03:00",
@@ -138,7 +138,7 @@
     "old": 1190,
     "url": "https://www.zara.com/tr/tr/dokumlu-palazzo-pantolon-p05580005.html",
     "image": "https://static.zara.net/assets/public/6860/2afb/96f34c8d925e/d3d2e476256f/05580004725-p/05580004725-p.jpg?f=auto&ts=1782145912945&w=560",
-    "checked": "2026-12-16T00:53:27+03:00",
+    "checked": "2026-12-16T10:53:28+03:00",
     "channel": "Online",
     "color": "Tereyağı",
     "firstSeen": "2026-12-16T00:53:27+03:00",
@@ -146,6 +146,54 @@
       {
         "date": "2026-12-16",
         "price": 650
+      }
+    ],
+    "soldOut": true
+  },
+  {
+    "id": "p-6ded9f8a356ab5",
+    "brand": "Flormar",
+    "kind": "product",
+    "category": "Güzellik",
+    "title": "Volume Up Mascara",
+    "price": 349,
+    "old": 1299.99,
+    "color": "Siyah",
+    "url": "https://www.flormar.com.tr/volume-up-mascara-yogun-hacim-ve-lifting-etkili-kat-kat-uygulanabilir-maskara-siyah-8682536100724/",
+    "image": "https://afb801-flormar.akinoncloudcdn.com/products/2026/01/21/9593/d41ac8ef-0da7-4dbb-aa4b-893bb1218a89.jpg",
+    "end": "2026-12-23",
+    "details": "Sepette 349 TL. Seçili maskara ve göz kalemlerinde, stoklarla sınırlı.",
+    "endTime": "10:00",
+    "checked": "2026-12-16T10:53:28+03:00",
+    "channel": "Online ve mağaza",
+    "firstSeen": "2026-12-16T10:53:28+03:00",
+    "history": [
+      {
+        "date": "2026-12-16",
+        "price": 349
+      }
+    ]
+  },
+  {
+    "id": "p-460033e2db102e",
+    "brand": "Flormar",
+    "kind": "product",
+    "category": "Güzellik",
+    "title": "Velvet Treasure · Velvet Ceremony kadın parfümü",
+    "price": 699,
+    "old": 999.99,
+    "url": "https://www.flormar.com.tr/velvet-treasure-velvet-ceremony-vanilya-notali-aromatik-ciceksi-kadin-parfumu-8682536137621/",
+    "image": "https://afb801-flormar.akinoncloudcdn.com/products/2026/11/12/10792/c76bbf8c-ebdf-4909-85c2-01ead0907e9a.jpg",
+    "end": "2026-12-31",
+    "details": "Sepette 699 TL. Velvet Treasure parfümlerinde toplam 800 adetle sınırlı.",
+    "endTime": "10:00",
+    "checked": "2026-12-16T10:53:28+03:00",
+    "channel": "Online ve mağaza",
+    "firstSeen": "2026-12-16T10:53:28+03:00",
+    "history": [
+      {
+        "date": "2026-12-16",
+        "price": 699
       }
     ]
   }

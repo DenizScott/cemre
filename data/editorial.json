@@ -12,7 +12,7 @@
     "channel": "Online",
     "status": "official",
     "proof": "İlk alışverişine özel sepette %15 indirim|MERHABA15",
-    "checked": "2026-12-16T00:53:27+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-lancome-welcome20",
@@ -27,7 +27,7 @@
     "channel": "Online",
     "status": "official",
     "proof": "ilk alışverişine özel %20 indirim|MERHABA20",
-    "checked": "2026-12-16T00:53:27+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-pandora-club-aralik-2026",
@@ -43,7 +43,7 @@
     "start": "2026-12-11",
     "end": "2026-12-31",
     "proof": "11 Aralık – 31 Aralık 2026|yalnızca Pandora Club üyeleri|tutarı en düşük|3 Al 2 Öde kampanyası seçili ürünlerde|baskı hizmetleri|birleştirilemez",
-    "checked": "2026-12-16T00:53:27+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-pandora-club-kupon",
@@ -56,7 +56,7 @@
     "label": "Kişiye özel",
     "channel": "Online",
     "proof": "doğum tarihinizden sonraki 30 gün|üyelik tarihinizden bir ay sonra|bir ay boyunca|tam fiyatlı mücevherde|tekil promosyon kodunuzu",
-    "checked": "2026-12-16T00:53:27+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-pandora-kargo",
@@ -69,7 +69,7 @@
     "label": "Ücretsiz kargo",
     "channel": "Online",
     "proof": "2.000 TL üzeri siparişlerde ücretsiz teslimat",
-    "checked": "2026-12-16T00:53:27+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-strad-ceketler",
@@ -82,7 +82,7 @@
     "label": "%40",
     "channel": "Online",
     "proof": "basic blazer|1.190,00 TL|1.990,00 TL|1.490,00 TL|2.490,00 TL|-40%",
-    "checked": "2026-12-16T00:53:27+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-strad-canta",
@@ -95,7 +95,7 @@
     "label": "%40",
     "channel": "Online",
     "proof": "950,00 TL|1.590,00 TL|710,00 TL|1.190,00 TL|-40%",
-    "checked": "2026-12-16T00:53:27+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-mac-welcome",
@@ -154,7 +154,7 @@
     "start": "2026-12-11",
     "end": "2026-12-31",
     "proof": "11-31 Aralık 2026|%15 ile %40|yalnızca Sephora Kart üyeleri",
-    "checked": "2026-12-16T00:53:27+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-sephora-special",
@@ -169,7 +169,7 @@
     "start": "2026-11-26",
     "end": "2026-12-31",
     "proof": "26 Kasım–31 Aralık 2026|500 TL ve üzeri alışverişlerde seçili ürünlerde|%20, %30, %40 veya %50",
-    "checked": "2026-12-16T00:53:27+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-sephora-valentino",
@@ -184,7 +184,7 @@
     "start": "2026-11-14",
     "end": "2026-12-31",
     "proof": "14 Kasım - 31 Aralık 2026|Valentino Make Up markalı seçili ürünlerde %50|40 adet stokla sınırlıdır",
-    "checked": "2026-12-16T00:53:27+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-sephora-gold",
@@ -199,7 +199,7 @@
     "start": "2026-12-11",
     "end": "2026-12-31",
     "proof": "11-31 Aralık 2026|12.500 TL ve üzeri alışverişlerde Gold Kartlı müşterilere Tote Bag",
-    "checked": "2026-12-16T00:53:27+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-sephora-set",
@@ -214,7 +214,7 @@
     "start": "2026-12-11",
     "end": "2026-12-31",
     "proof": "11-31 Aralık 2026 tarihleri arasında Sephora App’te|minimum 10.000 TL|700 adet stokla sınırlıdır",
-    "checked": "2026-12-16T00:53:27+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-sephora-hair",
@@ -229,7 +229,7 @@
     "start": "2026-12-09",
     "end": "2026-12-31",
     "proof": "9 Aralık 14.30 - 31 Aralık 2026|12.000 TL ve üzeri seçili ürün|Kérastase Scalp Brush|150 adet stokla sınırlıdır",
-    "checked": "2026-12-16T00:53:27+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-sevil-pair",
@@ -244,7 +244,7 @@
     "start": "2026-12-12",
     "end": "2026-12-31",
     "proof": "12–31 Aralık 2026|%50 indirim, fiyatı düşük olan 2. ürüne uygulanır|Dior ve Dolce & Gabbana|Sevil Card uygulamasını mobil cihazlarına indirmiş",
-    "checked": "2026-12-16T00:53:27+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-swar-club",
@@ -257,7 +257,7 @@
     "label": "%10",
     "channel": "Online",
     "proof": "Swarovski Club'a katılın ve %10|yalnızca tam fiyatlı ürünlerde|Kupon kodu 1 ay geçerlidir",
-    "checked": "2026-12-16T00:53:27+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-watsons-reviews",
@@ -272,7 +272,7 @@
     "start": "2026-12-01",
     "end": "2026-12-31",
     "proof": "1-31 Aralık 2026|fotoğraflı yorum için 15 TL|toplam 150 TL|15 Ocak 2027",
-    "checked": "2026-12-16T00:53:27+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-watsons-collect",
@@ -285,7 +285,7 @@
     "label": "100 TL puan",
     "channel": "Online",
     "proof": "1000 TL ve üzeri alışverişini|MAĞAZADAN HIZLI TESLİM|100 TL değerinde WClub puanı|aynı haftanın Pazar günü",
-    "checked": "2026-12-16T00:53:27+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-watsons-voucher",
@@ -367,7 +367,7 @@
     "label": "%10",
     "channel": "Online",
     "proof": "Bültenimize abone ol ve bir sonraki alışverişinde %10 indirim",
-    "checked": "2026-12-16T00:53:27+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-pullmix-set",
@@ -380,7 +380,7 @@
     "label": "%10",
     "channel": "Online",
     "proof": "Karıştır ve Eşleştir %10 indirim|Basic bol kesim spor pantolon|sweatshirt",
-    "checked": "2026-12-16T00:53:27+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-stradacct-early",
@@ -393,7 +393,7 @@
     "label": "Ön hazırlık",
     "channel": "Online",
     "proof": "İndirim gibi özel etkinlikler başlamadan 24 saat önce sepetini hazırlayabilirsin",
-    "checked": "2026-12-16T00:53:27+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-strads-free",
@@ -406,20 +406,20 @@
     "label": "Ücretsiz kargo",
     "channel": "Online",
     "proof": "2.599,00 TL üzeri siparişlerde ücretsiz gönderi|2-4 iş günü: Ücretsiz|2-4 iş günü: 89,00 TL",
-    "checked": "2026-12-16T00:53:27+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-zara-pants",
     "brand": "Zara",
-    "title": "Çizgili culotte ve pensli geniş paça pantolonlarda özel fiyatlar",
+    "title": "Çizgili culotte ve elastik belli pantolonlarda özel fiyatlar",
     "kind": "offer",
     "category": "Moda",
     "url": "https://www.zara.com/tr/tr/kadin-pantolonlar-ezel-fiyatlar-l1358.html",
     "details": "Kadın pantolon seçkisinde indirimli modelleri incele. İndirim oranı, renk ve beden seçenekleri ürüne göre değişiyor.",
     "label": "Özel fiyat",
     "channel": "Online",
-    "proof": "ÇİZGİLİ CULOTTE PANTOLON|PENSLİ GENİŞ PAÇA PANTOLON|1.190,00 TL|1.090,00 TL",
-    "checked": "2026-12-16T00:53:27+03:00"
+    "proof": "ÇİZGİLİ CULOTTE PANTOLON|ÇİZGİLİ ELASTİK BELLİ PANTOLON|1.190,00 TL|1.090,00 TL",
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-defacto-bonus",
@@ -477,7 +477,7 @@
     "label": "%50’ye varan",
     "channel": "Online",
     "proof": "%50'ye VARAN İNDİRİM",
-    "checked": "2026-12-14T16:55:48+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-ipekyol-season",
@@ -826,13 +826,13 @@
     "kind": "offer",
     "category": "Güzellik",
     "url": "https://www.bathandbodyworks.com.tr/kampanya-sartlari-ve-kosullari-",
-    "details": "Seçili ürünleri ikişer ekle. Düşük fiyatlı ürün bedava. Parfüm, el kremi, Reserve ve hediye setleri hariç. Diğer indirimlerle birleşmez.",
+    "details": "Seçili vücut bakım ürünlerini ikişer ekle. Düşük fiyatlı ürün hediye. Büyük boy mumlar, parfümler, el kremleri, Reserve ve hediye setleri hariç. Diğer kampanyalarla birleşmez. Mağazada koşullar değişebilir.",
     "label": "1 alana 1",
     "channel": "Online ve mağaza",
-    "start": "2026-12-10",
+    "start": "2026-12-14",
     "end": "2026-12-17",
-    "proof": "VÜCUT BAKIM ÜRÜNLERİNDE 1 ALANA 1 BEDAVA KAMPANYASI|en düşük fiyatlı olan ürün|10-17 Aralık 2026",
-    "checked": "2026-12-14T17:07:06+03:00"
+    "proof": "VÜCUT BAKIM ÜRÜNLERİNDE 1 ALANA 1 BEDAVA KAMPANYASI|en düşük fiyatlı olan ürün|14-17 Aralık 2026",
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-victoria-mini",
@@ -923,7 +923,7 @@
     "label": "%10",
     "channel": "Online",
     "proof": "Üye olun ve %10 indirim kazanın|Yeni üye ve doğum günü indirimleri diğer indirimlerle birleştirilemez",
-    "checked": "2026-12-14T16:57:56+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-levis-signup",
@@ -1001,7 +1001,7 @@
     "label": "Ek %20",
     "channel": "Online",
     "proof": "Kış İndirimi + 3 adet ve üzeri Ekstra %20 İndirim",
-    "checked": "2026-12-14T16:57:56+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-faiksonmez-dress",
@@ -1014,7 +1014,7 @@
     "label": "%70",
     "channel": "Online",
     "proof": "Elbiselerde Net %70",
-    "checked": "2026-12-14T16:57:56+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-sand-app",
@@ -1157,7 +1157,7 @@
     "label": "%30’a varan",
     "channel": "Online",
     "proof": "The One ve Garanti|Seçili Kozmetik Ürünlerinde|Sepette %30",
-    "checked": "2026-12-16T00:53:27+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-beymend-bag",
@@ -1170,7 +1170,7 @@
     "label": "15.000 TL",
     "channel": "Online",
     "proof": "60.000 TL'ye 15.000 TL İndirim|Kadın Deri",
-    "checked": "2026-12-16T00:53:27+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-beymenb-loyal",
@@ -1183,7 +1183,7 @@
     "label": "%10 veya %15",
     "channel": "Online ve mağaza",
     "proof": "Her 15.000 TL ve üzeri kozmetik harcamasında|%10 ve %15 indirim kuponlarıyla|maksimum 20.000 TL|cilt bakımı ve makyaj servisi paketlerinde geçerli değildir",
-    "checked": "2026-12-16T00:53:27+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-beymenb-gift",
@@ -1196,7 +1196,7 @@
     "label": "1.000 TL’ye kadar",
     "channel": "Online ve mağaza",
     "proof": "Hoş Geldin Hediyesi|Yellow|Pink|Black|500 TL|1.000 TL|Minimum 5.000 TL|Minimum 10.000 TL",
-    "checked": "2026-12-16T00:53:27+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-beymeno-rewards",
@@ -1209,7 +1209,7 @@
     "label": "Puan",
     "channel": "Online ve mağaza",
     "proof": "1 Puan = 1 TL|Alışverişinizin %60’ını ve maksimum 250.000 TL|The One üyelerine alt limitsiz ücretsiz kargo",
-    "checked": "2026-12-16T00:53:27+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-reebok-special",
@@ -1222,7 +1222,7 @@
     "label": "%30",
     "channel": "Online",
     "proof": "1.750 TL ve üzeri %30 İndirim|Sneaker",
-    "checked": "2026-12-14T17:01:45+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-sportinn-nike",
@@ -1235,7 +1235,7 @@
     "label": "%20",
     "channel": "Online",
     "proof": "NET %20 İndirim|Nike|İndirimli Ürünler",
-    "checked": "2026-12-14T17:01:45+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-moc-basket",
@@ -1261,7 +1261,7 @@
     "label": "2 al 1 öde",
     "channel": "Online",
     "proof": "2 Al 1 Öde|2. Ürüne %50 İndirim",
-    "checked": "2026-12-14T17:01:45+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-sevilp-card",
@@ -1274,7 +1274,7 @@
     "label": "%20’ye varan",
     "channel": "Online ve mağaza",
     "proof": "SevilCard Üyeliğinle sürekli 10%, 15% veya %20 indirim",
-    "checked": "2026-12-14T17:01:45+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-superstept-bank",
@@ -1343,11 +1343,11 @@
     "shopUrl": "https://www.flormar.com.tr/oje/",
     "details": "İnternet mağazasında tam fiyatlı ojelerden dördünü sepete ekle. Stoklarla sınırlı.",
     "start": "2026-12-09",
-    "end": "2026-12-16",
+    "end": "2026-12-21",
     "endTime": "10:00",
-    "proof": "Ojelerde 4 al 3 öde kampanyası 09.12.2026 10:00 - 16.12.2026 10:00|yalnızca online alışverişlerde",
+    "proof": "Ojelerde 4 al 3 öde kampanyası 09.12.2026 10:00 - 21.12.2026 10:00|yalnızca online alışverişlerde",
     "kind": "offer",
-    "checked": "2026-12-16T09:09:56+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "brand": "Flormar",
@@ -1375,7 +1375,7 @@
     "details": "İlk alışverişinden önce Paraf Mobil’den katıl veya bankada kayıtlı numarandan 3404’e GRATIS yazıp gönder. Mağaza, site veya uygulamada Paraf POS üzerinden tek seferde 2.500 TL ve üzerindeki ilk uygun ödemen için ertesi gün yüklenir. Müşteri başına bir kez geçerli. Banka kartı, ticari kart, puanla ödeme, iptal ve iade hariç.",
     "proof": "1-31 Aralık 2026|2.500 TL ve üzeri|250 TL ParafPara|Paraf POS|3404|kazanımın ertesi günü",
     "kind": "offer",
-    "checked": "2026-12-14T23:11:28+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "brand": "Sephora",
@@ -1390,7 +1390,7 @@
     "details": "Sephora mağazalarında, uygulamada ve sitede geçerli. Kampanya yalnızca 5 adetle sınırlı. Güncel stok ve fiyatı satın almadan önce kontrol et. Başka indirimlerle birleştirilemiyor.",
     "proof": "3-31 Aralık 2026|Dyson markalı seçili ürünlerde indirim|Ürünler 5 adet stokla sınırlıdır",
     "kind": "offer",
-    "checked": "2026-12-16T00:53:27+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "brand": "Beymen",
@@ -1403,7 +1403,7 @@
     "details": "Beymen’in kendi markalarında kampanya etiketli en az üç ürünü sepete ekle. Örneğin Beymen Club siyah midi triko etek tek başına 3.999 TL, bu koşulla 2.399,40 TL. Beden ve stok durumunu kontrol et.",
     "proof": "Outlet Seçili Beymen Özel Markalı Ürünlerde 3 Ürün ve Üzeri +%40 İndirim|3.999 TL|3 ve Üzeri 2.399,40 TL",
     "kind": "offer",
-    "checked": "2026-12-16T00:53:27+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
   },
   {
     "id": "ed-beymen-garantipay-202612",
@@ -1473,6 +1473,107 @@
     "start": "2026-12-09",
     "end": "2026-12-31",
     "proof": "9-31 Aralık 2026|4.000 TL ve Üzeri Lancôme markalı ürün|Idôle Flutter Extension Mini Maskara|210 adet stokla sınırlıdır",
-    "checked": "2026-12-16T00:53:27+03:00"
+    "checked": "2026-12-16T10:53:28+03:00"
+  },
+  {
+    "id": "ed-flormar-aralik-50",
+    "brand": "Flormar",
+    "title": "499 TL üzeri sepete %50, online alışverişte ek %30",
+    "kind": "offer",
+    "category": "Güzellik",
+    "url": "https://www.flormar.com.tr/kampanyalar/",
+    "endTime": "10:00",
+    "shopUrl": "https://www.flormar.com.tr/sepette-yuzde-50-indirim/",
+    "details": "Tam fiyatlı ürünlerde 499 TL’yi aşan alışverişe %50 indirim uygulanır. İnternet mağazasında tüm indirimlerden sonra sepet tutarın hâlâ 999 TL’yi aşıyorsa ek %30 indirim alırsın. Stoklarla sınırlı.",
+    "label": "%50 + ek %30",
+    "channel": "Online",
+    "start": "2026-12-16",
+    "end": "2026-12-21",
+    "proof": "499 TL Üzeri Alışverişlerde %50 İndirim|16.12.2026 10:00 - 21.12.2026 10:00|fiyat indirimi bulunmayan|999 TL üzerine EK %30 İNDİRİM|tüm indirimler uygulandıktan sonra 999 TL üzerinde",
+    "checked": "2026-12-16T10:53:28+03:00"
+  },
+  {
+    "id": "ed-yves-aralik-bakim",
+    "brand": "Yves Rocher",
+    "title": "İki ürün ve üzeri alışverişlerde kategoriye göre %20 veya %30",
+    "kind": "offer",
+    "category": "Güzellik",
+    "url": "https://www.yvesrocher.com.tr/promotions",
+    "details": "Parfüm ve makyaj seçkisinden en az iki ürün alırsan %30 indirim kazanırsın. Cilt bakımında veya saç bakımında aynı kategoriden en az iki ürüne %20 indirim var. Paketleme ürünleri, çantalar ve tanışma setleri hariç.",
+    "label": "%20–30",
+    "channel": "Online ve uygulama",
+    "start": "2026-12-03",
+    "end": "2026-12-31",
+    "proof": "Tüm Parfüm ve Makyajda|2 Adet ve Üzeri %30 İndirim|Tüm Cilt Bakımında|Tüm Saç Bakımında|2 Adet ve Üzeri %20 İndirim|3 Aralık 2026 - 31 Aralık 2026|internet sitemiz ve mobil uygulamamızda",
+    "checked": "2026-12-16T10:53:28+03:00"
+  },
+  {
+    "id": "ed-zara-maximum-202612",
+    "brand": "Zara",
+    "title": "Maximum ile 8 markada toplam 15.000 TL’ye 1.000 TL MaxiPuan",
+    "kind": "offer",
+    "category": "Moda",
+    "url": "https://www.maximiles.com.tr/kampanyalar/maximiles-tan-inditex-magazalarindan-yapacaginiz-alisverislerde-1-000-tl-maxipuan",
+    "alsoAt": [
+      "Massimo Dutti",
+      "Oysho",
+      "Bershka",
+      "Pull&Bear",
+      "Stradivarius",
+      "Lefties",
+      "Zara Home"
+    ],
+    "details": "24 Aralık’a kadar Maximum Mobil veya İşCep’ten katıl. Zara, Massimo Dutti, Oysho, Bershka, Pull&Bear, Stradivarius, Lefties ve Zara Home mağazalarında Maximum POS üzerinden toplam 15.000 TL harca. İş Bankası bireysel Maximum, Maximiles ve Privia kredi kartları, Bankamatik ve Maxipara geçerli. Ticari, aidatsız ve Vadematik kartlar, Maximum Fırsat ve MaxiPuan kullanımı hariç. Ana ödül 19 Ocak’ta yüklenir. Maximum Mobil’den katılırsan 22 Ocak’ta ödülün %10’u kadar ek puan alabilirsin. Aralık ayı ek puan sınırı kişi başı 250 TL. Puanları 28 Şubat 2027’ye kadar kullan.",
+    "label": "1.000 TL MaxiPuan",
+    "channel": "Mağaza",
+    "start": "2026-12-01",
+    "end": "2026-12-24",
+    "proof": "01.12.2026 - 24.12.2026|Maximum Mobil veya İşCep|en fazla 1.000 TL MaxiPuan|15.000 TL ve üzeri|sadece fiziki mağazalarda|Maximum POS|19 Ocak 2027|28 Şubat 2027|ilave MaxiPuan",
+    "checked": "2026-12-16T10:53:28+03:00"
+  },
+  {
+    "id": "ed-beymen-bonus-202612",
+    "brand": "Beymen",
+    "title": "Mağazada 75.000 TL’ye 5.000 TL Beymen bonus",
+    "kind": "offer",
+    "category": "Moda",
+    "url": "https://www.bonus.com.tr/kampanyalar/beymen-bf-giyim-kampanya",
+    "details": "İlk harcamadan önce BonusFlaş’tan katıl. Beymen mağazasında Garanti BBVA POS’undan kampanyaya dahil kartla tek seferde en az 75.000 TL öde. Peşin veya taksitli alışverişte bir kez kazanabilirsin. Sanal kart, Altın Bonus, Bonus Flexi ve bonusla ödeme hariç. Ticari kartlarda yalnız şahıs şirketleri katılabilir. Sonraki alışverişinde 31 Ocak 2027’ye kadar kullan.",
+    "label": "5.000 TL bonus",
+    "channel": "Mağaza",
+    "start": "2026-12-09",
+    "end": "2026-12-31",
+    "proof": "9 - 31 Aralık 2026|Beymen mağazalarında|75.000 TL ve üzeri alışverişlerde 5.000 TL Beymen bonus|BonusFlaş|Garanti BBVA POS|31 Ocak 2027",
+    "checked": "2026-12-16T10:53:28+03:00"
+  },
+  {
+    "id": "ed-lcw-bankkart-202612",
+    "brand": "LC Waikiki",
+    "title": "Bankkart ve Masterpass ile 3.000 TL’ye 500 TL indirim",
+    "kind": "offer",
+    "category": "Moda",
+    "url": "https://www.bankkart.com.tr/kampanyalar/giyim-ve-aksesuar/mastercard-logolu-bankkart-ile-lc-waikikide-500-tl-indirim",
+    "details": "Masterpass uygulamasından kişisel kuponunu al. LC Waikiki sitesinde veya uygulamasında kargo hariç en az 3.000 TL’lik sepetine kodu gir. Masterpass’e kayıtlı Mastercard logolu Bankkart ile öde. Kişi başı tek kullanım. Diğer kampanyalarla birleşir. Kota dolunca biter.",
+    "label": "500 TL indirim",
+    "channel": "Online ve uygulama",
+    "start": "2026-12-10",
+    "end": "2026-12-31",
+    "proof": "10 - 31 Aralık 2026|Mastercard logolu Bankkart|kargo bedeli hariç sepet tutarı tek seferde 3.000 TL|en fazla 500 TL indirim|Masterpass mobil uygulaması",
+    "checked": "2026-12-16T10:53:28+03:00"
+  },
+  {
+    "id": "ed-bath-bonus-202612",
+    "brand": "Bath & Body Works",
+    "title": "Bonus ile 3.000 TL’ye 300 TL bonus",
+    "kind": "offer",
+    "category": "Güzellik",
+    "url": "https://www.bonus.com.tr/kampanyalar/bathandbodyworks-bf-kozmetik-kampanyasi",
+    "details": "İlk harcamadan önce BonusFlaş’tan katıl. Mağazada veya sitede uygun Garanti Bonus kredi kartıyla Garanti BBVA POS’undan tek seferde en az 3.000 TL peşin öde. GarantiPay, taksitli işlemler ve ödülle ödeme hariç. Kişi başına bir kez kazanılır. Bonusu 15 Ocak–15 Şubat 2027 arasında kullan.",
+    "label": "300 TL bonus",
+    "channel": "Online ve mağaza",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "proof": "1 - 31 Aralık 2026|3.000 TL ve üzeri harcamaya 300 TL bonus|BonusFlaş|15 Ocak - 15 Şubat 2027|Garanti BBVA POS",
+    "checked": "2026-12-16T10:53:28+03:00"
   }
 ]
